@@ -22,7 +22,7 @@ Entries: 21 / 30
 
 ---
 
-### 2026-12-15 · `—` · Added
+### 2026-12-15 · `cfde7cc` · Added
 **Train a YOLO model** on the analysis page: options for model (latest by default), size, task, split and platform, and **Copy prompt** for a coding agent that writes the training script. `train_prompt.js`, `test_train_prompt.js`, `analyze.html`, `analyze.js`, README; tests S28 and §1 (D-039).
 
 ### 2026-12-11 · `00e6258` · Added / Changed / Removed

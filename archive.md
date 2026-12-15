@@ -48,7 +48,7 @@ The **complete history** of FastImgDataset (One-Click Image Downloader). This fi
 
 ## History
 
-### #21 · 2026-12-15 · `—` · Added
+### #21 · 2026-12-15 · `cfde7cc` · Added
 **Training prompt for a coding agent on the analysis page.**
 - Asked for: "Users should be able to copy an agent prompt that instructs to write a python script that downloads a yolo model, loads the downloaded dataset and trains the yolo model with it", customizable by model (latest by default), train-test split (with or without validation), platform (Kaggle, local etc.) and task (classification, generation, clustering etc.).
 - `train_prompt.js`: option lists and `buildTrainPrompt(options, data)`. Sections: dataset (folder, classes with counts, imbalance, problems found), model (weights such as `yolo26n-cls.pt`; **Latest** tells the agent to check for a newer release), clean-up (content check, SHA-256 duplicates, images in two classes left out), labels with YOLOE for detection and segmentation, stratified split with seed 42, training settings, test evaluation, platform steps (Kaggle, Colab, NVIDIA, Apple Silicon, CPU), code rules.
