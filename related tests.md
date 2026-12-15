@@ -15,21 +15,26 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-11 · Changed:** off stored on first install, never over a stored choice; refresh reminder in the popup. `background.js`, `popup.html` (D-034, D-035).
+**2026-12-11 · Added / Changed / Removed:** duplicate warning with **Save anyway**; the browser names files (no counters, no Reset button); new icon and restyled popup, notice and report page. `background.js`, `content.js`, `popup.html`, `popup.js`, `analyze.html`, `manifest.json`, `icons/` (D-036 to D-038).
 
 | Test | Why |
 |---|---|
 | [§1 Static checks](tests.md#1-static-checks-10-s) | Every push |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S23 | The fix: first install off, choice kept after restart |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S24 | The new hint |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S1, S2, S11, [§3](tests.md#3-naming-and-counter-edge-cases) E8 | On/off state and badge |
+| [§2](tests.md#2-smoke-test-in-chrome-5-min) S25, S26, S27 | The new duplicate warning |
+| [§2](tests.md#2-smoke-test-in-chrome-5-min) S3–S8, S16, S22 | Naming moved to the browser; cancelled and error-page downloads |
+| [§2](tests.md#2-smoke-test-in-chrome-5-min) S1, S2, S9–S14, S24 | Popup rebuilt (switch, fields, preview, icon) |
+| [§2](tests.md#2-smoke-test-in-chrome-5-min) S18 | Report page restyled |
+| [§3](tests.md#3-naming-and-download-edge-cases) E1, E3–E10 | Folder names, file types, fast clicks, deleted-file known issue |
 | [§4 Docs check](tests.md#4-docs-check) | README, Decisions and logs changed |
 
-Automated runs (Chromium 1248, extension loaded unpacked):
-- Install test: fresh install off (stored value, badge, box, right-click); on after restart; hint shown. **Pass.**
-- Browser suite: **27 / 27 pass**. End-to-end download and analysis test: **pass**.
+Automated runs (Chromium 1248, extension loaded unpacked, real download folder, files checked on disk):
+- Browser suite: **28 / 28 pass** (S1–S8, S11–S14, S16, S17, S19–S23, S25–S27, E1, E2, E4–E8, E10).
+- End-to-end download and analysis test, with **Save anyway** for repeats and the deleted-file case (E9): **pass**. Page and script lines match.
+- First-install test: **pass**.
+- Screenshots of the popup, the notice and the report reviewed.
 
 - [x] §1 Static checks
-- [x] S1, S2, S11, S23 (restart part), S24, E8 (automated)
-- [ ] S23 in your Chrome: Remove, then Load unpacked again
+- [x] S1–S8, S11–S14, S16, S17, S19–S27, E1, E2, E4–E10 (automated)
+- [ ] S9, S10 in your Chrome: "Saves to" preview, icon in the toolbar and `chrome://extensions`
+- [ ] S25 on real Google Images, E3
 - [x] §4 Docs check

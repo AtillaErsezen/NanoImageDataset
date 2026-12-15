@@ -152,7 +152,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 ## D-012 — Name files with a zero-padded per-class counter
 
 - **Date:** 2026-03-24 (`38eb0f6`)
-- **Status:** Accepted
+- **Status:** Superseded by D-037
 - **Decision:** `<folder>/<base>_<NNN><ext>`, where `NNN` is a counter padded to 3 digits and stored per **base name** in `chrome.storage.local` (`counters` map).
 - **Why:** "We track counts per baseName so different classes have their own numbering". *(commit: code comment)* Sorted, readable names that show how many examples a class has. *(inferred)*
 - **Consequences:**
@@ -164,7 +164,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 ## D-013 — Counters can be reset from the popup, with a confirm
 
 - **Date:** 2026-03-24 (`38eb0f6`)
-- **Status:** Accepted
+- **Status:** Superseded by D-037
 - **Decision:** **Reset All Counters** clears every class's counter after a `confirm()` prompt. There is no per-class reset.
 - **Why:** "so the user can reset the counter whenever they see fit". *(commit)*
 - **Consequences:** After a reset, new downloads reuse `_001`; Chrome renames rather than overwrites (`_001 (1).jpg`) if the old file is still there.
@@ -172,7 +172,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 ## D-014 — File extension taken from the URL, default `.jpg`
 
 - **Date:** 2026-03-24 (`c57d2fe`)
-- **Status:** Superseded by D-027
+- **Status:** Superseded by D-037
 - **Decision:** Take the text after the URL's last `.` (minus query/hash) if it is 4 characters or fewer; otherwise use `.jpg`. `data:` URLs always get `.jpg`.
 - **Why:** Google thumbnails often have no extension and most are JPEG. *(inferred)*
 - **Consequences:** A `data:image/png` thumbnail was saved as `.jpg`, and short hosts gave a bad extension (`https://x.co/a` → `.co/a`) (Q-005), until D-027.
@@ -236,7 +236,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 ## D-022 — Cancelled or failed downloads give their number back
 
 - **Date:** 2026-12-10
-- **Status:** Accepted
+- **Status:** Superseded by D-037
 - **Decision:** `background.js` still takes the next number when a download starts, and stores `{baseName, count}` per download id in `chrome.storage.session`. When the download ends `interrupted` (cancelled by the user or failed), the counter goes back by one, but only if that number is still the newest for its class.
 - **Why:** Reported: download image 2, cancel it, and the next image became 3, leaving a gap. Taking the number at the start (instead of on completion) keeps fast clicks getting different numbers. Session storage survives the service worker sleeping while a Save As dialog is open.
 - **Consequences:** If an older download is cancelled after a newer one has started, its number stays unused (tests.md E9); reusing it would need renaming saved files. A download that fails before Chrome returns its id keeps its number (marked `shortcut:` in the code).
@@ -244,7 +244,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 ## D-023 — Counter updates run one at a time
 
 - **Date:** 2026-12-10
-- **Status:** Accepted
+- **Status:** Superseded by D-037 (the queue now serves the duplicate check, D-036)
 - **Decision:** `background.js` runs every counter read-and-write (new download, number given back) through one promise queue (`serial()`), awaiting `storage.set` before the next starts.
 - **Why:** An automated run of tests.md E5 showed five fast right-clicks all requesting `_001`, because each read the counter before the previous write landed. Answers Q-003.
 - **Consequences:** The queue lives in the service worker's memory, which is fine because one worker handles all messages; storage stays the source of truth if it restarts.
@@ -275,7 +275,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 ## D-027 — Extension from the URL path or data type; known image types only
 
 - **Date:** 2026-12-10
-- **Status:** Accepted
+- **Status:** Superseded by D-037
 - **Decision:** `data:image/<type>` URLs use their type (`svg+xml` → `svg`). Other URLs use the last path segment's extension, ignoring host, query and hash. Only `jpg jpeg png gif webp bmp avif svg tif tiff jfif` are kept; anything else saves as `.jpg`. Supersedes D-014.
 - **Why:** `https://x.co/a` gave `.co/a` (a stray folder) and PNG/WebP data thumbnails were saved as `.jpg`. Answers Q-005.
 - **Consequences:** A URL without an extension (most Google thumbnails) is still saved as `.jpg` whatever its real type. Image loaders read the content, and the analysis checks content, so counts stay right.
@@ -320,7 +320,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 ## D-033 — Delete downloads that turn out to be error pages
 
 - **Date:** 2026-12-11
-- **Status:** Accepted
+- **Status:** Accepted (no number to give back since D-037)
 - **Decision:** When one of the extension's downloads completes empty or with a `text/*` type, `background.js` deletes the file, removes it from the download list and gives its number back.
 - **Why:** Testing with a real download folder showed that a server answering with an error page leaves `name_003.html` in the class folder (Chrome renames it to `.html`) and uses up a number. Product goal: every saved file is a real image.
 
@@ -337,6 +337,36 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 - **Status:** Accepted
 - **Decision:** Under **Enable Downloader** the popup always shows: "Right-click not downloading? Refresh the page. Pages opened before you installed or reloaded the extension need one refresh."
 - **Why:** The user thought the downloader had stopped working; the page just hadn't been refreshed after a reload (see D-020). Chrome only adds the extension to pages loaded after it, and the extension can't detect from the popup which tabs are stale without the `tabs`/`scripting` permissions.
+
+## D-036 — Warn before saving an image that is already saved
+
+- **Date:** 2026-12-11
+- **Status:** Accepted
+- **Decision:** Before downloading, `background.js` looks for an earlier download by this extension of the same image address in Chrome's download list (not interrupted, not marked missing). If there is one, nothing is downloaded and the page shows an amber notice: "Duplicate: already saved as <class>/<file>. Not downloaded again.", or "…already saved in another class as …", with **Save anyway** (downloads it regardless) and ×. The notice closes after 8 s. Requests run one at a time and each waits until Chrome has named its file, so a fast second click on the same image is caught and the notice can name the file.
+- **Why:** The user asked: "When downloading an image, it should check for duplicate images, and warn the user." Comparing the bytes before downloading would need permission to read every site; the address is what the extension has. For Google's inline `data:` thumbnails the address is the image itself, so there it compares content. The analysis (D-030) still finds duplicates by content after the fact.
+- **Consequences:**
+  - The same picture at two different addresses is not caught here; the analysis reports it.
+  - Known issue: Chrome keeps `exists: true` for a file deleted by hand (seen in testing, even after repeated searches), so the notice still shows for it; **Save anyway** saves it, and removing the entry from `chrome://downloads` clears it. Checking the disk would need an offscreen page (marked `shortcut:` in the code). tests.md E9.
+  - Clearing Chrome's download history forgets earlier saves.
+
+## D-037 — The browser names the files; no counters
+
+- **Date:** 2026-12-11
+- **Status:** Accepted
+- **Decision:** `background.js` no longer numbers files. Chrome proposes the name and file type (from the address or the server); `downloads.onDeterminingFilename` puts it into the class folder, renamed to the custom file name if one is set, with `conflictAction: 'uniquify'` so a taken name gets ` (1)`, ` (2)`, … The **Reset All Counters** button, the `counters` storage key (removed on install/update), number release on cancel and the extension guessing are gone.
+- **Why:** The user asked: "remove counter logic, make it save all images with the same name, if given. All operating systems have counter logic that increments automatically anyway. If not, use whatever browser gives." It also removes a class of bugs (numbers skipped or reused, D-022, D-023).
+- **Consequences:**
+  - Google thumbnails mostly share one name (`images.jpeg`, `images (1).jpeg`, …), so file names no longer show the class; the folder does.
+  - The file type comes from the server's answer, so it is right more often than the URL guess (D-027).
+  - shortcut: the class folder for a download is held in the service worker's memory until Chrome asks for the name; if the worker restarts in between, that file lands in the download folder itself.
+
+## D-038 — New icon and popup, notice and report look
+
+- **Date:** 2026-12-11
+- **Status:** Accepted
+- **Decision:** One look across the extension: pine green `#0E6B58` for on and the main action, amber `#C77A00` on `#FFF5DE` for duplicates and dataset problems, slate `#1D2733` text on `#F6F8F9`. The icon is a 2×2 image grid with one amber tile (the image being picked), at 16/32/48/128 px in `icons/`. The popup has a large on/off switch (still a checkbox, `role="switch"`) with a line saying what right-click does now, fields **Class folder** and **File name**, and a "Saves to Downloads/…" preview. The report page uses the same colours, with amber notes for duplicates, broken files and shared images. The badge uses the same green and slate.
+- **Why:** The user asked: "update the icon and the UI, make it nice." The preview answers "where will this go?" without opening the download folder.
+- **Consequences:** Status messages, report wording (shared with `analyze_dataset.py`) and element IDs are unchanged, so tests and the script still match.
 
 ---
 

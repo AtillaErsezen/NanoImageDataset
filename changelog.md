@@ -18,9 +18,12 @@ Short summary. Files touched. Related decision (D-xxx), if any.
 
 Types: **Added** · **Changed** · **Fixed** · **Removed** · **Docs** · **Chore**
 
-Entries: 19 / 30
+Entries: 20 / 30
 
 ---
+
+### 2026-12-11 · `—` · Added / Changed / Removed
+Duplicate warning: right-clicking an image already saved shows a notice with **Save anyway** instead of downloading it again. Files keep the browser's name (` (1)` added for taken names); counters and **Reset All Counters** removed. New icon and restyled popup (switch, "Saves to" preview), notice and report page. `background.js`, `content.js`, `popup.html`, `popup.js`, `analyze.html`, `manifest.json`, `icons/`, README; tests S3–S10, S14, S16, S22, S24–S27, E1, E3–E7, E9 (D-036 to D-038).
 
 ### 2026-12-11 · `c1f3cd2` · Changed
 The downloader stores "off" on first install (a stored choice is never overwritten), and the popup reminds you to refresh the page if right-click doesn't download. `background.js`, `popup.html`, README; tests S23, S24 (D-034, D-035).

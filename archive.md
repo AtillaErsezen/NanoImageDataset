@@ -17,10 +17,10 @@ The **complete history** of FastImgDataset (One-Click Image Downloader). This fi
 | Name | One-Click Image Downloader (repo: `FastImgDataset`) |
 | What | Chrome extension (Manifest V3) that downloads an image on right-click, sorted into a per-class folder named after the Google search query |
 | Stack | Vanilla JavaScript, no build step, no dependencies; Python 3 standard library for the analysis script |
-| Files | `manifest.json`, `background.js` (service worker), `content.js` (content script), `popup.html` / `popup.js` (settings), `analyze.html` / `analyze.js` (analysis page), `analyze_dataset.py` + `test_analyze_dataset.py` (analysis script), `assets/` (demo media) |
+| Files | `manifest.json`, `background.js` (service worker), `content.js` (content script), `popup.html` / `popup.js` (settings), `analyze.html` / `analyze.js` (analysis page), `analyze_dataset.py` + `test_analyze_dataset.py` (analysis script), `icons/` (extension icon), `assets/` (demo media) |
 | Permissions | `downloads`, `storage` |
-| Storage keys (`chrome.storage.local`) | `isActive`, `folderName`, `fileName`, `counters` |
-| Output | `<Chrome downloads>/<folder>/<base>_<NNN>.<ext>` |
+| Storage keys (`chrome.storage.local`) | `isActive`, `folderName`, `fileName` (`counters` until #20) |
+| Output | `<Chrome downloads>/<folder>/<browser's name or custom name>`, ` (1)`… added by the browser for taken names (`<base>_<NNN>.<ext>` until #20) |
 | License | MIT |
 | Started | 2026-03-21 |
 
@@ -41,10 +41,23 @@ The **complete history** of FastImgDataset (One-Click Image Downloader). This fi
 | Toggle fixes | 2026-12-10 | 1 |
 | Dataset analysis | 2026-12-10 → 2026-12-11 | 3 |
 | Counter fixes | 2026-12-10 | 2 |
+| Duplicates, browser naming, new look | 2026-12-11 | 1 |
 
 ---
 
 ## History
+
+### #20 · 2026-12-11 · `—` · Added / Changed / Removed
+**Duplicate warning; the browser names files; new icon and UI.**
+- Asked for: "When downloading an image, it should check for duplicate images, and warn the user." Mid-way: "remove counter logic, make it save all images with the same name, if given … If not, use whatever browser gives." Then: "update the icon and the UI, make it nice."
+- `background.js`: before each download, searches Chrome's download list for an earlier save of the same address by this extension; if found, answers the page with the file's path instead of downloading. `force` (Save anyway) skips the check. Requests run one at a time and wait until Chrome has named the file, so a fast double-click is caught and the notice can name the file. Naming moved to `downloads.onDeterminingFilename`: the browser's name (or the custom one plus the real file type) inside the class folder, `uniquify` on conflicts. Removed counters, number release, `extensionFor`; old `counters` removed on install/update. Error-page downloads are still deleted. Badge colours match the new palette.
+- `content.js`: amber notice at the bottom right in a shadow root (`role="alert"`), with **Save anyway** and ×, closes after 8 s.
+- `popup.html` / `popup.js`: header with the icon, large switch with a state line, fields renamed **Class folder** / **File name**, "Saves to Downloads/…" preview; **Reset All Counters** removed.
+- `analyze.html`: same palette; amber notes for duplicates, broken files and shared images; Refresh in the header. Wording unchanged (shared with the script).
+- `manifest.json` + `icons/`: new icon at 16/32/48/128 px.
+- Found in testing: Chrome keeps `exists: true` for a file deleted by hand, even across repeated searches, so the notice still shows for it (D-036, tests.md E9).
+- Checked in Chromium with a real download folder: browser suite rebuilt to check files on disk, **28 / 28 pass** (new: S25–S27, E9 path); end-to-end download + analysis test (with Save anyway for its deliberate repeats) and first-install test pass. Screenshots of popup, notice and report reviewed.
+- Decisions D-036, D-037, D-038; D-012, D-013, D-014, D-022, D-023, D-027 superseded.
 
 ### #19 · 2026-12-11 · `c1f3cd2` · Changed
 **Off on first install; refresh reminder in the popup.**

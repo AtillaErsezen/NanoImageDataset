@@ -1,6 +1,6 @@
 function updateBadge(on) {
     chrome.action.setBadgeText({ text: on ? 'ON' : 'OFF' });
-    chrome.action.setBadgeBackgroundColor({ color: on ? '#0a0' : '#888' });
+    chrome.action.setBadgeBackgroundColor({ color: on ? '#0E6B58' : '#5B6573' });
 }
 const restoreBadge = () => chrome.storage.local.get('isActive', (res) => updateBadge(!!res.isActive));
 // Off on first install. Only when no choice is stored yet: Chrome reports "install" again for
@@ -8,6 +8,7 @@ const restoreBadge = () => chrome.storage.local.get('isActive', (res) => updateB
 chrome.runtime.onInstalled.addListener(async () => {
     const { isActive } = await chrome.storage.local.get('isActive');
     if (isActive === undefined) await chrome.storage.local.set({ isActive: false });
+    await chrome.storage.local.remove(['counters', 'resetAt']); // left over from the old numbering
     restoreBadge();
 });
 chrome.runtime.onStartup.addListener(restoreBadge);
@@ -15,103 +16,81 @@ chrome.storage.onChanged.addListener((changes) => {
     if (changes.isActive) updateBadge(!!changes.isActive.newValue);
 });
 
-// Counter reads and writes run one at a time, so fast right-clicks never get the same number
-let counterQueue = Promise.resolve();
-const serial = (fn) => (counterQueue = counterQueue.then(fn).catch(console.error));
-
-// A cancelled or failed download gives its number back, so the next image reuses it
-function releaseNumber(baseName, count) {
-    serial(async () => {
-        const { counters = {} } = await chrome.storage.local.get('counters');
-        // Only the newest number can go back; reusing an older one would clash with files saved after it
-        if (counters[baseName] === count) {
-            counters[baseName] = count - 1;
-            await chrome.storage.local.set({ counters });
-        }
-    });
-}
-
-// Session storage keeps which number each download used, since the service worker may sleep before it ends
-chrome.downloads.onChanged.addListener(({ id, state }) => {
-    if (!state || state.current === 'in_progress') return;
-    const key = 'download_' + id;
-    chrome.storage.session.get(key, async (res) => {
-        if (!res[key]) return;
-        chrome.storage.session.remove(key);
-        if (state.current === 'interrupted') return releaseNumber(res[key].baseName, res[key].count);
-        // A server can answer with an error page instead of the image: delete it so the dataset holds only images
-        const [item] = await chrome.downloads.search({ id });
-        if (item && (!item.fileSize || /^text\//.test(item.mime || ''))) {
-            try {
-                await chrome.downloads.removeFile(id);
-                await chrome.downloads.erase({ id });
-            } catch (e) { console.error(e); }
-            releaseNumber(res[key].baseName, res[key].count);
-        }
-    });
-});
-
 // Chrome rejects these characters in file names, and "/" would nest folders inside a class
 const safeName = (s) => s.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').replace(/^[._\s]+|[._\s]+$/g, '');
 // Class labels from the search query: lowercase, whitespace runs become "_"
 const label = (q) => safeName(q.toLowerCase().replace(/\s+/g, '_'));
 
-const IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'avif', 'svg', 'tif', 'tiff', 'jfif'];
-// Extension from a data: URL's type or the URL path's last segment; anything else saves as .jpg
-function extensionFor(url) {
-    let ext = '';
-    const data = url.match(/^data:image\/([\w+.-]+)/i);
-    if (data) {
-        ext = data[1].replace('svg+xml', 'svg');
-    } else {
+// Downloads start one at a time, so each duplicate check sees every download started before it
+let queue = Promise.resolve();
+const serial = (fn) => (queue = queue.then(fn).catch(console.error));
+
+// Class folder and custom name of each of our downloads, by address, until Chrome asks where to save it
+// shortcut: lost if the service worker restarts in between (the file then lands in the download folder itself)
+const pending = new Map();
+// Where each started download is going ("class/file"): Chrome lists no file name until it finishes
+const planned = new Map();
+
+// Chrome proposes a name (from the address or the server, with the extension of the real type);
+// it goes into the class folder, renamed to the custom name if one is set
+chrome.downloads.onDeterminingFilename.addListener((item, suggest) => {
+    const target = item.byExtensionId === chrome.runtime.id && pending.get(item.url);
+    if (!target) return; // not ours: Chrome's own choice
+    pending.delete(item.url);
+    target.named();
+    const proposed = item.filename.split(/[\\/]/).pop();
+    const dot = proposed.lastIndexOf('.');
+    const name = target.fileName ? target.fileName + (dot > 0 ? proposed.slice(dot) : '') : proposed;
+    planned.set(item.url, `${target.folder}/${name}`);
+    // uniquify: Chrome adds " (1)", " (2)" … when the name is already taken
+    suggest({ filename: `${target.folder}/${name}`, conflictAction: 'uniquify' });
+});
+
+// A server can answer with an error page instead of the image: delete it so the dataset holds only images
+chrome.downloads.onChanged.addListener(async ({ id, state }) => {
+    if (state?.current !== 'complete') return;
+    const [item] = await chrome.downloads.search({ id });
+    if (item && item.byExtensionId === chrome.runtime.id && (!item.fileSize || /^text\//.test(item.mime || ''))) {
         try {
-            const file = new URL(url).pathname.split('/').pop();
-            if (file.includes('.')) ext = file.split('.').pop();
-        } catch (e) { /* not a valid URL: keep .jpg */ }
+            await chrome.downloads.removeFile(id);
+            await chrome.downloads.erase({ id });
+        } catch (e) { console.error(e); }
     }
-    ext = ext.toLowerCase();
-    return IMAGE_EXTS.includes(ext) ? '.' + ext : '.jpg';
+});
+
+// Path ("class/file") of an earlier save of the same image address that is still listed, or null.
+// data: thumbnails carry the image itself in the address, so for them this compares content.
+// shortcut: Chrome keeps exists: true after the user deletes a file by hand, so that still warns (Save anyway
+// saves it); check the disk from an offscreen page if this gets in the way
+async function earlierCopy(url) {
+    const [copy] = (await chrome.downloads.search({ url, orderBy: ['-startTime'] }))
+        .filter(d => d.byExtensionId === chrome.runtime.id && d.state !== 'interrupted' && d.exists !== false);
+    if (!copy) return null;
+    return copy.filename ? copy.filename.split(/[\\/]/).slice(-2).join('/') : planned.get(url) || 'a download in progress';
 }
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    if (request.action === 'downloadImage') {
-        // Fetch settings AND the current counters from storage
-        serial(async () => {
-            const res = await chrome.storage.local.get(['folderName', 'fileName', 'counters']);
+    if (request.action !== 'downloadImage') return;
+    serial(async () => {
+        const res = await chrome.storage.local.get(['folderName', 'fileName']);
+        // Class folder: the manual one, else the search query
+        const folder = safeName(res.folderName || '') || label(request.query || '') || 'unsorted';
 
-            // 1. Determine Folder Name (Manual or Search Query)
-            let folder = safeName(res.folderName || '') || label(request.query || '') || 'unsorted';
+        // Already saved? Tell the page instead of downloading, unless the user chose "Save anyway"
+        if (!request.force) {
+            const copy = await earlierCopy(request.url);
+            if (copy) return sendResponse({ duplicate: copy, sameClass: !copy.includes('/') || copy.startsWith(folder + '/') });
+        }
 
-            // 2. Determine Base Filename (Manual or Search Query)
-            let baseName = safeName(res.fileName || '') || label(request.query || '') || 'image';
-
-            // 3. Handle Auto-Increment Counter
-            let counters = res.counters || {};
-            // We track counts per "baseName" so different classes have their own numbering
-            let currentCount = (counters[baseName] || 0) + 1;
-
-            // Update storage with the new count immediately
-            counters[baseName] = currentCount;
-            await chrome.storage.local.set({ counters: counters });
-
-            // 4. Format the number with leading zeros (e.g., 001, 002)
-            const paddedCount = String(currentCount).padStart(3, '0');
-
-            // 5. Determine Extension
-            const extension = extensionFor(request.url);
-
-            // Final Path: folder/baseName_001.jpg
-            const finalPath = `${folder}/${baseName}_${paddedCount}${extension}`;
-
-            // shortcut: a download that fails before this callback stores its number keeps the number; track by URL if that shows up
-            chrome.downloads.download({
-                url: request.url,
-                filename: finalPath,
-                saveAs: false
-            }, (downloadId) => {
-                if (downloadId === undefined) return releaseNumber(baseName, currentCount);
-                chrome.storage.session.set({ ['download_' + downloadId]: { baseName, count: currentCount } });
-            });
-        });
-    }
+        const named = new Promise(r => pending.set(request.url, { folder, fileName: safeName(res.fileName || ''), named: r }));
+        const id = await new Promise(r => chrome.downloads.download({ url: request.url, saveAs: false }, r));
+        if (id === undefined) {
+            pending.delete(request.url);
+            return sendResponse({ failed: true });
+        }
+        // Wait until Chrome has named it, so the next click's duplicate check can say where it went
+        await Promise.race([named, new Promise(r => setTimeout(r, 2000))]);
+        sendResponse({ started: true });
+    });
+    return true; // the answer comes after the duplicate check
 });
