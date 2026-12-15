@@ -1,6 +1,6 @@
 # Archive
 
-The **complete history** of FastImgDataset (One-Click Image Downloader). This file is never trimmed: [changelog.md](changelog.md) keeps only the last 30 changes, and everything stays here. For the reasons behind changes, see [Decisions.md](Decisions.md).
+The **complete history** of NanoImageDataset (formerly FastImgDataset; the extension is One-Click Image Downloader). This file is never trimmed: [changelog.md](changelog.md) keeps only the last 30 changes, and everything stays here. For the reasons behind changes, see [Decisions.md](Decisions.md).
 
 ## How to maintain
 
@@ -14,7 +14,7 @@ The **complete history** of FastImgDataset (One-Click Image Downloader). This fi
 
 | | |
 |---|---|
-| Name | One-Click Image Downloader (repo: `FastImgDataset`) |
+| Name | NanoImageDataset (repo `NanoImageDataset`, `FastImgDataset` until #22); extension name One-Click Image Downloader |
 | What | Chrome extension (Manifest V3) that downloads an image on right-click, sorted into a per-class folder named after the Google search query |
 | Stack | Vanilla JavaScript, no build step, no dependencies; Python 3 standard library for the analysis script |
 | Files | `manifest.json`, `background.js` (service worker), `content.js` (content script), `popup.html` / `popup.js` (settings), `analyze.html` / `analyze.js` (analysis page), `train_prompt.js` + `test_train_prompt.js` (training prompt), `analyze_dataset.py` + `test_analyze_dataset.py` (analysis script), `icons/` (extension icon), `assets/` (demo media) |
@@ -43,10 +43,19 @@ The **complete history** of FastImgDataset (One-Click Image Downloader). This fi
 | Counter fixes | 2026-12-10 | 2 |
 | Duplicates, browser naming, new look | 2026-12-11 | 1 |
 | Training prompt | 2026-12-15 | 1 |
+| Rename to NanoImageDataset | 2026-12-15 | 1 |
 
 ---
 
 ## History
+
+### #22 · 2026-12-15 · `—` · Docs
+**Renamed the project to NanoImageDataset.**
+- Asked for: "Make it NanoImageDataset, update repo name and readme files", after asking for a name with flash or lite (speed), nano (size) and image dataset (task).
+- GitHub repository renamed `FastImgDataset` → `NanoImageDataset` (GitHub redirects the old address).
+- `README.md`: title and the demo video and image links. `Decisions.md` and this file: project name in the header and summary. Older entries keep the old name.
+- Not changed: the extension's name in `manifest.json` and the popup header (One-Click Image Downloader).
+- Decision D-040.
 
 ### #21 · 2026-12-15 · `cfde7cc` · Added
 **Training prompt for a coding agent on the analysis page.**

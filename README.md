@@ -1,11 +1,11 @@
-# One-Click Image Downloader
+# NanoImageDataset
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 <p align="center">
-  <a href="https://github.com/AtillaErsezen/FastImgDataset/blob/main/assets/demo.mp4"><img src="https://raw.githubusercontent.com/AtillaErsezen/FastImgDataset/main/assets/demo.jpg" alt="Watch the demo video" width="720"></a>
+  <a href="https://github.com/AtillaErsezen/NanoImageDataset/blob/main/assets/demo.mp4"><img src="https://raw.githubusercontent.com/AtillaErsezen/NanoImageDataset/main/assets/demo.jpg" alt="Watch the demo video" width="720"></a>
   <br><sub>▶ Click to watch the 22s demo</sub>
 </p>
 

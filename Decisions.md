@@ -1,6 +1,6 @@
 # Decisions
 
-Product and technical decisions for **One-Click Image Downloader** (FastImgDataset), the Chrome extension for building image-classification datasets from Google Images.
+Product and technical decisions for **NanoImageDataset** (formerly FastImgDataset; the extension is still named One-Click Image Downloader), the Chrome extension for building image-classification datasets from Google Images.
 
 ## Product goal
 
@@ -64,6 +64,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 | D-037 | The browser names the files; no counters | Accepted | 2026-12-11 |
 | D-038 | New icon and popup, notice and report look | Accepted | 2026-12-11 |
 | D-039 | Analysis page gives a YOLO training prompt for a coding agent | Accepted | 2026-12-15 |
+| D-040 | Rename the project to NanoImageDataset | Accepted | 2026-12-15 |
 
 ---
 
@@ -385,6 +386,14 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
   - Detection and segmentation need boxes or masks that the dataset does not have: the prompt makes them with open-vocabulary YOLOE from the class names, and asks for a `label_check` folder to review them.
   - Generation and clustering, from the request, are left out: YOLO does neither. Pose, OBB, semantic segmentation and depth are left out too: class names cannot label them.
 - **Consequences:** The agent, not the extension, writes the script, and agents make mistakes, so the prompt asks for printed checks (skipped files, split table, per-class results). Weight names follow the `yolo26n-cls.pt` pattern and need an update if Ultralytics changes it.
+
+## D-040 — Rename the project to NanoImageDataset
+
+- **Date:** 2026-12-15
+- **Status:** Accepted
+- **Decision:** The GitHub repository `FastImgDataset` is renamed to `NanoImageDataset`, and the README title and links use the new name. The extension's display name in `manifest.json` and the popup stays **One-Click Image Downloader**.
+- **Why:** The user asked for a name with "flash" or "lite" for speed, "nano" for size and "image dataset" for the task, and chose NanoImageDataset from the suggestions.
+- **Consequences:** GitHub redirects the old repository address and old clones' remotes, but a new repository named `FastImgDataset` would break the redirect. History entries in `archive.md` and `changelog.md` keep the old name.
 
 ---
 

@@ -15,20 +15,12 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-15 · Added:** **Train a YOLO model** section on the analysis page: options and **Copy prompt** for a coding agent. `train_prompt.js`, `test_train_prompt.js`, `analyze.html`, `analyze.js`, README (D-039).
+**2026-12-15 · Docs:** project renamed to **NanoImageDataset**: GitHub repository, README title and links, project name in `Decisions.md` and `archive.md` (D-040).
 
 | Test | Why |
 |---|---|
-| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; new `node --test test_train_prompt.js` |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S28 | The new section: options, prompt, copy, kept options |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S18 | `render()` and `refresh()` in `analyze.js` changed |
-| [§4 Docs check](tests.md#4-docs-check) | README, Decisions and logs changed |
-
-Automated run (Chrome for Testing 158, extension loaded unpacked, real download folder):
-- 7 right-click downloads into `cat/`, `dog/`, `red_apple/`; the page counts 3 classes, 7 images.
-- S28: section shown with the defaults; changing all five options updates the prompt; **Copy prompt** copies the box's text; options kept after a reload; Refresh keeps the section; no console errors. Screenshots at 1100 px and 480 px reviewed.
+| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push |
+| [§4 Docs check](tests.md#4-docs-check) | Only docs changed |
 
 - [x] §1 Static checks
-- [x] S18 (counts, folder line), S28 (automated)
-- [ ] S28 in your Chrome: paste the copied prompt into a coding agent
-- [x] §4 Docs check
+- [x] §4 Docs check; README demo links open on the renamed repository
