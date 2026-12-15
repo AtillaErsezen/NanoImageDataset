@@ -23,6 +23,7 @@ Building an image dataset by hand (right-click → "Save image as" → pick a fo
 - **Duplicate warning** — right-click an image you already saved and nothing is downloaded; a notice at the bottom of the page says where it is (this class or another one), with a **Save anyway** button
 - **No placeholders** — thumbnails that haven't loaded yet are skipped (the normal menu shows), so no empty images get into the dataset
 - **Manual overrides** — set a custom class folder and/or file name from the popup; the popup shows where the next image will be saved
+- **Training prompt** — the analysis page gives a prompt for a coding agent. The agent writes a Python script that downloads a YOLO model and trains it on your dataset. You choose the model, the task, the split and where the script runs
 - **On/off toggle** — off when first installed; enable only when you want it. The badge shows ON/OFF at a glance, and your choice is kept across restarts and reloads
 
 ## Installation
@@ -72,6 +73,23 @@ Same image in more than one class: 1: cat/images (11).jpeg = red_apple/images (2
 
 Point it at the folder that holds your class folders. Every subfolder with at least one image counts as a class, so a folder that also holds unrelated downloads will list those too. Set Chrome's download location to a dedicated dataset folder to keep them apart. It counts the files actually on disk, so deleted images are reflected. Delete the broken files it lists, and decide which class a shared image belongs to.
 
+## Train a YOLO model
+
+The analysis page has a **Train a YOLO model** section under the report. It shows when the dataset has one or more classes.
+
+1. Select the options:
+   - **Model**: **Latest** (default) tells the agent to use the newest Ultralytics YOLO with pretrained weights (YOLO26 in December 2026). You can also select YOLO26, YOLO11 or YOLOv8.
+   - **Model size**: nano (default) to extra large. A larger model is more accurate and slower.
+   - **Task**: classification (default), object detection or instance segmentation. Classification uses the class folders as they are. For detection and segmentation, the script makes the boxes or masks automatically with the open-vocabulary YOLOE model. Check these labels in the `label_check` folder before you trust the results.
+   - **Split**: train / validation / test (70 / 15 / 15 or 80 / 10 / 10), or train / test only (80 / 20 or 70 / 30). Without a validation split, the script uses the test split for validation, so the test score is not independent.
+   - **Runs on**: Kaggle notebook, Google Colab, or your computer with an NVIDIA GPU, an Apple Silicon Mac or only a CPU.
+2. Click **Copy prompt**.
+3. Paste the prompt into a coding agent (for example Claude, ChatGPT or Copilot).
+
+The prompt contains your class names, the image count per class and the download folder. It also tells the script to skip broken files and duplicates and to split each class separately. The page keeps your options for the next time.
+
+YOLO does not do image generation or clustering, so these tasks are not in the list.
+
 ## How it works
 
 - `content.js` listens for right-clicks on images on any page, and when the extension is active, intercepts the default context menu and locates the clicked image's URL
@@ -79,6 +97,7 @@ Point it at the folder that holds your class folders. Every subfolder with at le
 - `background.js` checks Chrome's download list for an earlier save of the same image address (for inline `data:` thumbnails the address is the image itself) and answers with a duplicate notice if there is one. Otherwise it downloads via the `chrome.downloads` API and puts the browser's suggested name into the class folder (manual settings take priority, otherwise the search query)
 - `popup.js`/`popup.html` provide the settings UI for the on/off switch, folder/file name overrides with a "Saves to" preview, and the **Analyze Dataset** button
 - `analyze.html`/`analyze.js` find the download folder from the extension's downloads and read the class folders through `file://` URLs
+- `train_prompt.js` builds the training prompt from the options and the report (`test_train_prompt.js` tests it with `node --test`)
 
 ## Permissions
 

@@ -15,26 +15,20 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-11 · Added / Changed / Removed:** duplicate warning with **Save anyway**; the browser names files (no counters, no Reset button); new icon and restyled popup, notice and report page. `background.js`, `content.js`, `popup.html`, `popup.js`, `analyze.html`, `manifest.json`, `icons/` (D-036 to D-038).
+**2026-12-15 · Added:** **Train a YOLO model** section on the analysis page: options and **Copy prompt** for a coding agent. `train_prompt.js`, `test_train_prompt.js`, `analyze.html`, `analyze.js`, README (D-039).
 
 | Test | Why |
 |---|---|
-| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S25, S26, S27 | The new duplicate warning |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S3–S8, S16, S22 | Naming moved to the browser; cancelled and error-page downloads |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S1, S2, S9–S14, S24 | Popup rebuilt (switch, fields, preview, icon) |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S18 | Report page restyled |
-| [§3](tests.md#3-naming-and-download-edge-cases) E1, E3–E10 | Folder names, file types, fast clicks, deleted-file known issue |
+| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; new `node --test test_train_prompt.js` |
+| [§2](tests.md#2-smoke-test-in-chrome-5-min) S28 | The new section: options, prompt, copy, kept options |
+| [§2](tests.md#2-smoke-test-in-chrome-5-min) S18 | `render()` and `refresh()` in `analyze.js` changed |
 | [§4 Docs check](tests.md#4-docs-check) | README, Decisions and logs changed |
 
-Automated runs (Chromium 1248, extension loaded unpacked, real download folder, files checked on disk):
-- Browser suite: **28 / 28 pass** (S1–S8, S11–S14, S16, S17, S19–S23, S25–S27, E1, E2, E4–E8, E10).
-- End-to-end download and analysis test, with **Save anyway** for repeats and the deleted-file case (E9): **pass**. Page and script lines match.
-- First-install test: **pass**.
-- Screenshots of the popup, the notice and the report reviewed.
+Automated run (Chrome for Testing 158, extension loaded unpacked, real download folder):
+- 7 right-click downloads into `cat/`, `dog/`, `red_apple/`; the page counts 3 classes, 7 images.
+- S28: section shown with the defaults; changing all five options updates the prompt; **Copy prompt** copies the box's text; options kept after a reload; Refresh keeps the section; no console errors. Screenshots at 1100 px and 480 px reviewed.
 
 - [x] §1 Static checks
-- [x] S1–S8, S11–S14, S16, S17, S19–S27, E1, E2, E4–E10 (automated)
-- [ ] S9, S10 in your Chrome: "Saves to" preview, icon in the toolbar and `chrome://extensions`
-- [ ] S25 on real Google Images, E3
+- [x] S18 (counts, folder line), S28 (automated)
+- [ ] S28 in your Chrome: paste the copied prompt into a coding agent
 - [x] §4 Docs check

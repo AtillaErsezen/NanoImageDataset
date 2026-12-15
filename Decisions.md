@@ -60,6 +60,10 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 | D-033 | Delete downloads that turn out to be error pages | Accepted | 2026-12-11 |
 | D-034 | Store "off" on first install, never over a stored choice | Accepted | 2026-12-11 |
 | D-035 | Popup reminds users to refresh the page | Accepted | 2026-12-11 |
+| D-036 | Warn before saving an image that is already saved | Accepted | 2026-12-11 |
+| D-037 | The browser names the files; no counters | Accepted | 2026-12-11 |
+| D-038 | New icon and popup, notice and report look | Accepted | 2026-12-11 |
+| D-039 | Analysis page gives a YOLO training prompt for a coding agent | Accepted | 2026-12-15 |
 
 ---
 
@@ -367,6 +371,20 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 - **Decision:** One look across the extension: pine green `#0E6B58` for on and the main action, amber `#C77A00` on `#FFF5DE` for duplicates and dataset problems, slate `#1D2733` text on `#F6F8F9`. The icon is a 2×2 image grid with one amber tile (the image being picked), at 16/32/48/128 px in `icons/`. The popup has a large on/off switch (still a checkbox, `role="switch"`) with a line saying what right-click does now, fields **Class folder** and **File name**, and a "Saves to Downloads/…" preview. The report page uses the same colours, with amber notes for duplicates, broken files and shared images. The badge uses the same green and slate.
 - **Why:** The user asked: "update the icon and the UI, make it nice." The preview answers "where will this go?" without opening the download folder.
 - **Consequences:** Status messages, report wording (shared with `analyze_dataset.py`) and element IDs are unchanged, so tests and the script still match.
+
+## D-039 — Analysis page gives a YOLO training prompt for a coding agent
+
+- **Date:** 2026-12-15
+- **Status:** Accepted
+- **Decision:** Under the report, `analyze.html` has a **Train a YOLO model** section with five options and a **Copy prompt** button. The prompt asks a coding agent for one Python script that downloads an Ultralytics YOLO model, loads this dataset and trains it. It holds the class names, counts, download folder and the problems the report found. Options (first = default): model **Latest** / YOLO26 / YOLO11 / YOLOv8; size n–x; task classification / object detection / instance segmentation; split 70/15/15, 80/10/10, 80/20 or 70/30 (the last two without val); platform Kaggle / Colab / own computer with NVIDIA GPU, Apple Silicon or CPU. The choice is kept in `chrome.storage.local` (`trainOptions`). The prompt is built in `train_prompt.js`, which has no DOM code, so `test_train_prompt.js` can test every option combination in Node.
+- **Why:** The user asked: "Users should be able to copy an agent prompt that instructs to write a python script that downloads a yolo model, loads the downloaded dataset and trains the yolo model with it", with options for the model (latest by default), the split (with or without validation), the platform and the task. It continues the product goal: from a multi-class dataset to a trained model, without wrong labels or test leakage.
+- **Details:**
+  - **Latest** names YOLO26 (the newest Ultralytics family with released weights on 2026-12-15; YOLO27 is a preview without weights) but tells the agent to check the docs, because a prompt can be copied months later.
+  - The clean-up in the prompt follows D-030: content checks, exact duplicates removed before the split (no image in both train and test), images in more than one class left out.
+  - Without a val split, the test split is given to Ultralytics as validation, and the prompt says the test score is then not independent.
+  - Detection and segmentation need boxes or masks that the dataset does not have: the prompt makes them with open-vocabulary YOLOE from the class names, and asks for a `label_check` folder to review them.
+  - Generation and clustering, from the request, are left out: YOLO does neither. Pose, OBB, semantic segmentation and depth are left out too: class names cannot label them.
+- **Consequences:** The agent, not the extension, writes the script, and agents make mistakes, so the prompt asks for printed checks (skipped files, split table, per-class results). Weight names follow the `yolo26n-cls.pt` pattern and need an update if Ultralytics changes it.
 
 ---
 

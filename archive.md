@@ -17,9 +17,9 @@ The **complete history** of FastImgDataset (One-Click Image Downloader). This fi
 | Name | One-Click Image Downloader (repo: `FastImgDataset`) |
 | What | Chrome extension (Manifest V3) that downloads an image on right-click, sorted into a per-class folder named after the Google search query |
 | Stack | Vanilla JavaScript, no build step, no dependencies; Python 3 standard library for the analysis script |
-| Files | `manifest.json`, `background.js` (service worker), `content.js` (content script), `popup.html` / `popup.js` (settings), `analyze.html` / `analyze.js` (analysis page), `analyze_dataset.py` + `test_analyze_dataset.py` (analysis script), `icons/` (extension icon), `assets/` (demo media) |
+| Files | `manifest.json`, `background.js` (service worker), `content.js` (content script), `popup.html` / `popup.js` (settings), `analyze.html` / `analyze.js` (analysis page), `train_prompt.js` + `test_train_prompt.js` (training prompt), `analyze_dataset.py` + `test_analyze_dataset.py` (analysis script), `icons/` (extension icon), `assets/` (demo media) |
 | Permissions | `downloads`, `storage` |
-| Storage keys (`chrome.storage.local`) | `isActive`, `folderName`, `fileName` (`counters` until #20) |
+| Storage keys (`chrome.storage.local`) | `isActive`, `folderName`, `fileName`, `trainOptions` (`counters` until #20) |
 | Output | `<Chrome downloads>/<folder>/<browser's name or custom name>`, ` (1)`… added by the browser for taken names (`<base>_<NNN>.<ext>` until #20) |
 | License | MIT |
 | Started | 2026-03-21 |
@@ -42,10 +42,21 @@ The **complete history** of FastImgDataset (One-Click Image Downloader). This fi
 | Dataset analysis | 2026-12-10 → 2026-12-11 | 3 |
 | Counter fixes | 2026-12-10 | 2 |
 | Duplicates, browser naming, new look | 2026-12-11 | 1 |
+| Training prompt | 2026-12-15 | 1 |
 
 ---
 
 ## History
+
+### #21 · 2026-12-15 · `—` · Added
+**Training prompt for a coding agent on the analysis page.**
+- Asked for: "Users should be able to copy an agent prompt that instructs to write a python script that downloads a yolo model, loads the downloaded dataset and trains the yolo model with it", customizable by model (latest by default), train-test split (with or without validation), platform (Kaggle, local etc.) and task (classification, generation, clustering etc.).
+- `train_prompt.js`: option lists and `buildTrainPrompt(options, data)`. Sections: dataset (folder, classes with counts, imbalance, problems found), model (weights such as `yolo26n-cls.pt`; **Latest** tells the agent to check for a newer release), clean-up (content check, SHA-256 duplicates, images in two classes left out), labels with YOLOE for detection and segmentation, stratified split with seed 42, training settings, test evaluation, platform steps (Kaggle, Colab, NVIDIA, Apple Silicon, CPU), code rules.
+- `analyze.html` / `analyze.js`: **Train a YOLO model** section under the report, shown when there is at least one class; five selects, read-only prompt box, **Copy prompt** (selects the text if the clipboard is blocked). `render()` now returns the report data. Options kept as `trainOptions`.
+- Left out: generation and clustering (YOLO does neither); pose, OBB, semantic segmentation and depth (class names cannot label them).
+- Checked: `test_train_prompt.js` (9 tests, all 1,200 option combinations). In Chrome for Testing with the unpacked extension and a real download folder: 7 right-click downloads in 3 classes; the section shows with the defaults, every option changes the prompt, the copied text equals the box, options survive a reload, Refresh keeps the section, no console errors. Screenshots at 1100 px and 480 px reviewed.
+- Decisions.md index: added the missing rows for D-036 to D-038, and D-039.
+- Decision D-039.
 
 ### #20 · 2026-12-11 · `00e6258` · Added / Changed / Removed
 **Duplicate warning; the browser names files; new icon and UI.**

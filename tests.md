@@ -12,7 +12,8 @@ List the tests that cover your current change in [related tests.md](related%20te
 | Any `.js`, `.html` or `manifest.json` | §1, §2 and §4 (≈5 min) |
 | Naming, duplicate check or download logic (`background.js`) | §1, §2, §3 and §4 |
 | `analyze_dataset.py` | §1 and §4 |
-| `analyze.html` / `analyze.js` | §1, §2 S18 and §4 |
+| `analyze.html` / `analyze.js` | §1, §2 S18, S28 and §4 |
+| `train_prompt.js` | §1, §2 S28 and §4 |
 
 ---
 
@@ -21,7 +22,7 @@ List the tests that cover your current change in [related tests.md](related%20te
 Run from the repo root. Every command must finish without errors.
 
 ```bash
-for f in background.js content.js popup.js analyze.js; do node --check "$f" || exit 1; done && echo "JS syntax OK"
+for f in background.js content.js popup.js analyze.js train_prompt.js; do node --check "$f" || exit 1; done && echo "JS syntax OK"
 ```
 
 ```bash
@@ -33,12 +34,17 @@ python3 -m unittest -v test_analyze_dataset
 ```
 
 ```bash
+node --test test_train_prompt.js
+```
+
+```bash
 git status --short
 ```
 
 - [ ] JS syntax OK
 - [ ] `manifest.json` is valid JSON
 - [ ] `test_analyze_dataset` passes: counts only real images (by content), identical files once; reports duplicates, broken files and images shared between classes; shares and imbalance; skips hidden and empty folders
+- [ ] `test_train_prompt` passes: the default prompt (latest model, classification, 70/15/15, Kaggle) holds the classes, counts, folder and problems; every option combination builds without `undefined` or `NaN`; weight names per model, size and task; labels only for detection and segmentation; a split without val says the test score is not independent
 - [ ] `git status` shows only the files you meant to change. No `.DS_Store`, downloaded test images or secrets.
 - [ ] No leftover `console.log` / `debugger` you didn't mean to ship: `grep -n "console.log\|debugger" *.js`
 
@@ -82,10 +88,11 @@ git status --short
 | S25 | Search `parrot`. Right-click a result, then right-click the same result again. Then click **Save anyway** in the notice. | The second right-click saves nothing; an amber notice at the bottom right says "Duplicate: already saved as parrot/<file>. Not downloaded again." with **Save anyway** and ×. **Save anyway** saves it (` (1)` added) and closes the notice. The notice also closes by itself after 8 s. |
 | S26 | Right-click an image you already saved under another class (same image, different search). | Nothing saved. The notice says "Duplicate: already saved in another class as <class>/<file>. Not downloaded." |
 | S27 | Right-click one image twice, very fast. | One file, and the duplicate notice. |
+| S28 | **Analyze Dataset** with 2 or more classes. Change each option under **Train a YOLO model**, click **Copy prompt**, paste it somewhere, then reload the page. With no images yet, open the page again. | The section shows under the report. Defaults: Latest, Nano, Classification, Train 70 / val 15 / test 15, Kaggle notebook. The prompt changes with each option and lists every class with its count and the download folder. "Copied. Paste it into your coding agent." shows, and the pasted text equals the box. After the reload the options are still the chosen ones. With no images, the section is hidden. |
 
 Check results in `chrome://downloads` (the full path is shown under each file) or in the download folder.
 
-- [ ] S1–S27 pass
+- [ ] S1–S28 pass
 - [ ] Service worker console and page console have no new errors
 
 ## 3. Naming and download edge cases

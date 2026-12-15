@@ -152,10 +152,55 @@ function render(classes) {
     }
     const shared = [...owners.values()].filter(paths => paths.length > 1).map(paths => paths.join(' = '));
     if (shared.length) show('shared', `Same image in more than one class: ${shared.length}: ${shorten(shared)}`);
+
+    return {
+        classes: counted.map(([cls, s]) => [cls, s.count]),
+        duplicates: all.reduce((sum, [, s]) => sum + s.duplicates, 0),
+        broken: broken.length,
+        shared: shared.length,
+    };
+}
+
+// The prompt for a coding agent, under the report. The chosen options are kept for next time.
+let trainData = null;
+const trainOptions = { ...TRAIN_DEFAULTS };
+
+function showPrompt() {
+    $('promptText').value = buildTrainPrompt(trainOptions, trainData);
+}
+
+function setUpTraining() {
+    for (const [key, list] of Object.entries(TRAIN_OPTIONS)) {
+        const select = $(`opt-${key}`);
+        for (const [value, label] of list) select.add(new Option(label, value));
+        select.addEventListener('change', () => {
+            trainOptions[key] = select.value;
+            chrome.storage.local.set({ trainOptions });
+            showPrompt();
+        });
+    }
+    chrome.storage.local.get('trainOptions', (res) => {
+        for (const [key, value] of Object.entries(res.trainOptions || {})) {
+            if (TRAIN_OPTIONS[key]?.some(([v]) => v === value)) trainOptions[key] = $(`opt-${key}`).value = value;
+        }
+        if (trainData) showPrompt();
+    });
+    let statusTimer;
+    $('copyBtn').addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText($('promptText').value);
+            $('copyStatus').textContent = 'Copied. Paste it into your coding agent.';
+        } catch {
+            $('promptText').select(); // the clipboard is blocked: let the user copy it by hand
+            $('copyStatus').textContent = 'Copy blocked by the browser: press Ctrl+C (⌘C on a Mac).';
+        }
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => $('copyStatus').textContent = '', 4000);
+    });
 }
 
 async function refresh() {
-    ['error', 'folder', 'table', 'stats', 'dups', 'broken', 'shared'].forEach(id => $(id).hidden = true);
+    ['error', 'folder', 'table', 'stats', 'dups', 'broken', 'shared', 'train'].forEach(id => $(id).hidden = true);
     $('rows').replaceChildren();
     show('summary', 'Counting…');
     const dataset = await datasetFolder();
@@ -166,7 +211,12 @@ async function refresh() {
     }
     show('folder', `Download folder: ${dataset.root}`);
     try {
-        render(await scanClasses(dataset.root, dataset.classes));
+        const report = render(await scanClasses(dataset.root, dataset.classes));
+        if (report.classes.length) {
+            trainData = { root: dataset.root, ...report };
+            showPrompt();
+            $('train').hidden = false;
+        }
     } catch (e) {
         $('summary').hidden = true;
         show('error', "Can't read the download folder. Open chrome://extensions, click Details on this extension, " +
@@ -175,4 +225,5 @@ async function refresh() {
 }
 
 $('refreshBtn').addEventListener('click', refresh);
+setUpTraining();
 refresh();
