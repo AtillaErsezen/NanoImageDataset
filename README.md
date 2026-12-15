@@ -9,49 +9,50 @@
   <br><sub>▶ Click to watch the 22s demo</sub>
 </p>
 
-A Chrome extension for quickly building image classification datasets from Google Images. Toggle it on, right-click any image, and it downloads instantly — auto-sorted into a folder named after your search query, no save dialog required.
+NanoImageDataset is a Chrome extension for building image classification datasets from Google Images. Turn it on and right-click an image. The image downloads at once into a folder named after your search, and Chrome shows no save dialog.
 
 ## Why
 
-Building an image dataset by hand (right-click → "Save image as" → pick a folder → rename) is slow when you need hundreds of labeled examples. This extension skips the dialog entirely: right-click an image while browsing Google Images and it's saved straight into a per-class subfolder, ready to feed into a classifier.
+Saving images by hand means right-click, "Save image as", pick a folder, rename, for every image. That gets slow when you need hundreds of labeled examples. With this extension, one right-click on Google Images puts the image in its class folder, and the folders are ready for a classifier.
 
 ## Features
 
-- **One-click download** — right-click an image to save it immediately, no context menu or save dialog
-- **Auto-folder naming** — subfolder defaults to your Google search query (lowercased, spaces → underscores, characters that aren't allowed in file names → underscores), so each class gets its own folder automatically. The query comes from the address bar (or the search box if the address has none), so it matches the results you see
-- **Browser file naming** — each image keeps the name and file type the browser gives it; when a name is already taken, the browser adds ` (1)`, ` (2)`, … so nothing is overwritten
-- **Duplicate warning** — right-click an image you already saved and nothing is downloaded; a notice at the bottom of the page says where it is (this class or another one), with a **Save anyway** button
-- **No placeholders** — thumbnails that haven't loaded yet are skipped (the normal menu shows), so no empty images get into the dataset
-- **Manual overrides** — set a custom class folder and/or file name from the popup; the popup shows where the next image will be saved
-- **Training prompt** — the analysis page gives a prompt for a coding agent. The agent writes a Python script that downloads a YOLO model and trains it on your dataset. You choose the model, the task, the split and where the script runs
-- **On/off toggle** — off when first installed; enable only when you want it. The badge shows ON/OFF at a glance, and your choice is kept across restarts and reloads
+- One right-click saves an image. You get no context menu and no save dialog.
+- The class folder is named after your Google search: lowercase, with underscores for spaces and for characters that file names can't hold. The extension reads the search from the address bar, or from the search box if the address has none, so the name matches the results on screen.
+- Each image keeps the name and file type the browser gives it. If the name is taken, the browser adds ` (1)`, ` (2)` and so on, so nothing gets overwritten.
+- If you right-click an image you already saved, nothing downloads. A notice at the bottom of the page tells you where the image is (this class or another one) and has a **Save anyway** button.
+- Thumbnails that haven't loaded yet are skipped and the normal menu shows, so empty images stay out of the dataset.
+- In the popup you can set your own class folder, file name or both. The popup shows where the next image will go.
+- The analysis page gives you a prompt for a coding agent. The agent writes a Python script that downloads a YOLO model and trains it on your dataset. You choose the model, the task, the split and where the script runs.
+- The extension is off after you install it. Turn it on when you need it. The badge shows ON or OFF, and Chrome keeps your choice after a restart or reload.
 
 ## Installation
 
-1. Clone or download this repository
-2. Open `chrome://extensions` in Chrome
-3. Enable **Developer mode** (top right)
-4. Click **Load unpacked** and select this project folder
-5. Refresh any tabs that were already open. Chrome only adds the extension to pages loaded after it, so do this again after every reload of the extension
+1. Clone or download this repository.
+2. In Chrome, open `chrome://extensions`.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select this project folder.
+5. Refresh the tabs that were open before. Chrome adds the extension only to pages that load after it. Do this again each time you reload the extension.
 
 ## Usage
 
-1. Click the extension icon and switch on **Download on right-click** (it starts off). If right-click doesn't download, refresh the page: the popup reminds you too
-2. Optionally set a **Class folder** or **File name**; leave the folder blank to name it after your search, and the file name blank to keep each image's own name
-   Every change saves itself (the popup says "saved"), so there is no Save button; just close the popup
-3. Go to [Google Images](https://images.google.com), search for a class (e.g. `golden retriever`), and right-click any result to download it instantly
-4. If you right-click an image you already saved, a notice says so instead of saving it again; click **Save anyway** if you want a second copy. Chrome keeps listing a file you deleted by hand, so the notice can still show for it; **Save anyway** saves it
-5. Click **Analyze Dataset** to see how many images each class has (see below)
+1. Click the extension icon. Turn on **Download on right-click** (it is off at the start). If right-click does not download, refresh the page. The popup also tells you this.
+2. If you want, set a **Class folder** or a **File name**. Leave the folder empty to use your search as the name. Leave the file name empty to keep the name of each image. Each change saves itself and the popup shows "saved". There is no Save button. Close the popup when you are done.
+3. Go to [Google Images](https://images.google.com) and search for a class, for example `golden retriever`. Right-click a result to download it.
+4. If you right-click an image that you saved before, a notice tells you and the image does not download again. Click **Save anyway** to get a second copy. Chrome keeps a file in its list after you delete it by hand, so the notice can show for that file too. **Save anyway** saves it.
+5. Click **Analyze Dataset** to see the image count for each class (see below).
 
-Downloads land in `<folder>/<file name>`, relative to Chrome's configured download location (`chrome://settings/downloads`) — the extension can't choose an arbitrary path, only a subfolder under that root. You can change the default download directory from browser settings. Also make sure **Ask where to save each file** is turned off there, otherwise Chrome will still prompt on every download.
+Images go to `<folder>/<file name>` inside Chrome's download location (`chrome://settings/downloads`). The extension can only choose a subfolder there, not any path. To use a different download folder, change it in the browser settings. In the same place, turn off **Ask where to save each file**. If you do not, Chrome asks on every download.
 
 ## Analyze your dataset
 
-Click **Analyze Dataset** in the popup. A page opens in a new tab and counts your dataset straight away: it finds your download folder from the images this extension saved, and reads the class folders it created there from disk, including images you added yourself. It shows each class's image count, its share with a bar, min / max / mean and the imbalance ratio. A file counts as one image only if its content really is an image, and identical files count once. It also lists duplicates, broken downloads (files named like images that aren't), and images that appear in more than one class. **Refresh** updates it after you download more. Everything is counted in your browser; nothing is uploaded.
+Click **Analyze Dataset** in the popup. A new tab opens and counts your dataset. It finds your download folder from the images this extension saved, then reads the class folders from disk, including images you added yourself.
 
-To read the folder, the extension needs **Allow access to file URLs**, which Chrome turns on by default for extensions loaded with **Load unpacked**. If the page says it can't read the folder, turn it on in `chrome://extensions` → **Details**. Other folders in your download folder are ignored. A download that turns out to be an error page instead of an image is deleted at once, so it never lands in the dataset.
+For each class you get the image count and its share, with a bar, plus the min, max, mean and imbalance ratio. A file counts as an image only if its content is an image, and identical files count once. The page also lists duplicates, broken downloads (files with an image name that are not images) and images that are in more than one class. Click **Refresh** after you download more. The counting happens in your browser and nothing is uploaded.
 
-The same report is available from the command line with `analyze_dataset.py`, which needs Python 3 and nothing else.
+To read the folder, the extension needs **Allow access to file URLs**. Chrome turns this on for extensions loaded with **Load unpacked**. If the page says it cannot read the folder, turn it on in `chrome://extensions` → **Details**. The page ignores other folders in your download folder. If a download turns out to be an error page and not an image, the extension deletes it at once, so it never gets into the dataset.
+
+`analyze_dataset.py` gives the same report from the command line. It needs only Python 3.
 
 ```bash
 python3 analyze_dataset.py ~/Downloads/my_dataset
@@ -71,38 +72,36 @@ Not images (broken downloads, not counted): 1: red_apple/images (6).jpeg
 Same image in more than one class: 1: cat/images (11).jpeg = red_apple/images (2).jpeg
 ```
 
-Point it at the folder that holds your class folders. Every subfolder with at least one image counts as a class, so a folder that also holds unrelated downloads will list those too. Set Chrome's download location to a dedicated dataset folder to keep them apart. It counts the files actually on disk, so deleted images are reflected. Delete the broken files it lists, and decide which class a shared image belongs to.
+Give it the folder that holds your class folders. Each subfolder with at least one image counts as a class, so unrelated downloads in the same folder show up too. To keep them apart, set Chrome's download location to a folder for your dataset only. The script counts the files on disk, so images you deleted are not counted. Delete the broken files it lists, and decide which class each shared image belongs to.
 
 ## Train a YOLO model
 
-The analysis page has a **Train a YOLO model** section under the report. It shows when the dataset has one or more classes.
+The **Train a YOLO model** section is under the report on the analysis page. It shows when the dataset has at least one class.
 
 1. Select the options:
-   - **Model**: **Latest** (default) tells the agent to use the newest Ultralytics YOLO with pretrained weights (YOLO26 in December 2026). You can also select YOLO26, YOLO11 or YOLOv8.
-   - **Model size**: nano (default) to extra large. A larger model is more accurate and slower.
-   - **Task**: classification (default), object detection or instance segmentation. Classification uses the class folders as they are. For detection and segmentation, the script makes the boxes or masks automatically with the open-vocabulary YOLOE model. Check these labels in the `label_check` folder before you trust the results.
-   - **Split**: train / validation / test (70 / 15 / 15 or 80 / 10 / 10), or train / test only (80 / 20 or 70 / 30). Without a validation split, the script uses the test split for validation, so the test score is not independent.
-   - **Runs on**: Kaggle notebook, Google Colab, or your computer with an NVIDIA GPU, an Apple Silicon Mac or only a CPU.
+   - **Model**: **Latest** (the default) tells the agent to use the newest Ultralytics YOLO with pretrained weights, which was YOLO26 in December 2026. You can also select YOLO26, YOLO11 or YOLOv8.
+   - **Model size**: nano (the default) up to extra large. A larger model is more accurate but slower.
+   - **Task**: classification (the default), object detection or instance segmentation. Classification uses the class folders as they are. For detection and segmentation, the script makes the boxes or masks itself with the open-vocabulary YOLOE model. Check these labels in the `label_check` folder before you trust the results.
+   - **Split**: train / validation / test (70 / 15 / 15 or 80 / 10 / 10), or train / test only (80 / 20 or 70 / 30). With no validation split, the script validates on the test split, so the test score is not independent.
+   - **Runs on**: a Kaggle notebook, Google Colab, or your computer with an NVIDIA GPU, an Apple Silicon Mac or only a CPU.
 2. Click **Copy prompt**.
-3. Paste the prompt into a coding agent (for example Claude, ChatGPT or Copilot).
+3. Paste the prompt into a coding agent, for example Claude, ChatGPT or Copilot.
 
-The prompt contains your class names, the image count per class and the download folder. It also tells the script to skip broken files and duplicates and to split each class separately. The page keeps your options for the next time.
-
-YOLO does not do image generation or clustering, so these tasks are not in the list.
+The prompt includes your class names, the image count for each class and your download folder. It tells the script to skip broken files and duplicates and to split each class separately. The page remembers your options.
 
 ## How it works
 
-- `content.js` listens for right-clicks on images on any page, and when the extension is active, intercepts the default context menu and locates the clicked image's URL
-- It reads the current Google search query from the search box (or the URL's `q` parameter) and messages the background script
-- `background.js` checks Chrome's download list for an earlier save of the same image address (for inline `data:` thumbnails the address is the image itself) and answers with a duplicate notice if there is one. Otherwise it downloads via the `chrome.downloads` API and puts the browser's suggested name into the class folder (manual settings take priority, otherwise the search query)
-- `popup.js`/`popup.html` provide the settings UI for the on/off switch, folder/file name overrides with a "Saves to" preview, and the **Analyze Dataset** button
-- `analyze.html`/`analyze.js` find the download folder from the extension's downloads and read the class folders through `file://` URLs
-- `train_prompt.js` builds the training prompt from the options and the report (`test_train_prompt.js` tests it with `node --test`)
+- `content.js` listens for right-clicks on images on any page. When the extension is on, it stops the normal context menu and finds the URL of the image you clicked.
+- It reads the Google search from the URL's `q` parameter, or from the search box if the URL has none, and sends it to the background script.
+- `background.js` looks in Chrome's download list for an earlier save of the same image address. For inline `data:` thumbnails, the address is the image itself. If it finds one, it sends back a duplicate notice. If not, it downloads the image with the `chrome.downloads` API and puts the browser's suggested name in the class folder. Your own folder and file name come first, then the search.
+- `popup.js` and `popup.html` are the settings: the on/off switch, the folder and file name fields with the "Saves to" preview, and the **Analyze Dataset** button.
+- `analyze.html` and `analyze.js` find the download folder from the extension's downloads and read the class folders through `file://` URLs.
+- `train_prompt.js` builds the training prompt from the options and the report. `test_train_prompt.js` tests it with `node --test`.
 
 ## Permissions
 
-- `downloads` — to save images directly without a save dialog
-- `storage` — to persist settings
+- `downloads`: saves images without a save dialog.
+- `storage`: keeps your settings.
 
 ## License
 

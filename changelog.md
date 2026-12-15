@@ -18,9 +18,12 @@ Short summary. Files touched. Related decision (D-xxx), if any.
 
 Types: **Added** · **Changed** · **Fixed** · **Removed** · **Docs** · **Chore**
 
-Entries: 22 / 30
+Entries: 23 / 30
 
 ---
+
+### 2026-12-15 · `—` · Docs
+README rewritten in plainer language (humanizer pass): no bold labels or dashes in lists, shorter instruction steps. "How it works" now gives the right order for the search (URL `q` first, then the search box, D-028). Content otherwise unchanged. `README.md`.
 
 ### 2026-12-15 · `e206274` · Docs
 Project renamed to **NanoImageDataset**: GitHub repository (was `FastImgDataset`), README title and links, project name in `Decisions.md` and `archive.md`. The extension name is unchanged (D-040).

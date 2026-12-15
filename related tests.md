@@ -15,12 +15,12 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-15 · Docs:** project renamed to **NanoImageDataset**: GitHub repository, README title and links, project name in `Decisions.md` and `archive.md` (D-040).
+**2026-12-15 · Docs:** README rewritten in plainer language; "How it works" search order fixed (D-028).
 
 | Test | Why |
 |---|---|
 | [§1 Static checks](tests.md#1-static-checks-10-s) | Every push |
-| [§4 Docs check](tests.md#4-docs-check) | Only docs changed |
+| [§4 Docs check](tests.md#4-docs-check) | README changed |
 
 - [x] §1 Static checks
-- [x] §4 Docs check; README demo links open on the renamed repository
+- [x] §4 Docs check: README matches the behaviour (features, usage, file naming, analysis, training prompt)

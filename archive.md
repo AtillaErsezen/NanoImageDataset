@@ -49,6 +49,14 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
+### #23 · 2026-12-15 · `—` · Docs
+**README rewritten in plainer language.**
+- Asked for: "Rewrite readme with humanizer skill".
+- Removed AI-style patterns: bold labels and dashes in the feature list, staged phrases ("straight away", "at a glance", "no save dialog required"), long instruction steps. Instructions are short steps in Simplified Technical English.
+- Fixed "How it works": the search comes from the URL's `q` first, then the search box (D-028); the README said the opposite.
+- Dropped the line about generation and clustering not being YOLO tasks.
+- Same features, steps, commands, links and example output.
+
 ### #22 · 2026-12-15 · `e206274` · Docs
 **Renamed the project to NanoImageDataset.**
 - Asked for: "Make it NanoImageDataset, update repo name and readme files", after asking for a name with flash or lite (speed), nano (size) and image dataset (task).
