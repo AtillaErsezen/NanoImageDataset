@@ -47,7 +47,7 @@ The **complete history** of FastImgDataset (One-Click Image Downloader). This fi
 
 ## History
 
-### #20 · 2026-12-11 · `—` · Added / Changed / Removed
+### #20 · 2026-12-11 · `00e6258` · Added / Changed / Removed
 **Duplicate warning; the browser names files; new icon and UI.**
 - Asked for: "When downloading an image, it should check for duplicate images, and warn the user." Mid-way: "remove counter logic, make it save all images with the same name, if given … If not, use whatever browser gives." Then: "update the icon and the UI, make it nice."
 - `background.js`: before each download, searches Chrome's download list for an earlier save of the same address by this extension; if found, answers the page with the file's path instead of downloading. `force` (Save anyway) skips the check. Requests run one at a time and wait until Chrome has named the file, so a fast double-click is caught and the notice can name the file. Naming moved to `downloads.onDeterminingFilename`: the browser's name (or the custom one plus the real file type) inside the class folder, `uniquify` on conflicts. Removed counters, number release, `extensionFor`; old `counters` removed on install/update. Error-page downloads are still deleted. Badge colours match the new palette.
