@@ -22,7 +22,7 @@ Entries: 23 / 30
 
 ---
 
-### 2026-12-15 · `—` · Docs
+### 2026-12-15 · `b271b75` · Docs
 README rewritten in plainer language (humanizer pass): no bold labels or dashes in lists, shorter instruction steps. "How it works" now gives the right order for the search (URL `q` first, then the search box, D-028). Content otherwise unchanged. `README.md`.
 
 ### 2026-12-15 · `e206274` · Docs

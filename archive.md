@@ -49,7 +49,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #23 · 2026-12-15 · `—` · Docs
+### #23 · 2026-12-15 · `b271b75` · Docs
 **README rewritten in plainer language.**
 - Asked for: "Rewrite readme with humanizer skill".
 - Removed AI-style patterns: bold labels and dashes in the feature list, staged phrases ("straight away", "at a glance", "no save dialog required"), long instruction steps. Instructions are short steps in Simplified Technical English.
