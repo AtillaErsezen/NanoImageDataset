@@ -22,7 +22,7 @@ Entries: 22 / 30
 
 ---
 
-### 2026-12-15 · `—` · Docs
+### 2026-12-15 · `e206274` · Docs
 Project renamed to **NanoImageDataset**: GitHub repository (was `FastImgDataset`), README title and links, project name in `Decisions.md` and `archive.md`. The extension name is unchanged (D-040).
 
 ### 2026-12-15 · `cfde7cc` · Added

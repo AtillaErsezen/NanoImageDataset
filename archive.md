@@ -49,7 +49,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #22 · 2026-12-15 · `—` · Docs
+### #22 · 2026-12-15 · `e206274` · Docs
 **Renamed the project to NanoImageDataset.**
 - Asked for: "Make it NanoImageDataset, update repo name and readme files", after asking for a name with flash or lite (speed), nano (size) and image dataset (task).
 - GitHub repository renamed `FastImgDataset` → `NanoImageDataset` (GitHub redirects the old address).
