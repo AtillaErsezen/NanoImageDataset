@@ -50,7 +50,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #24 · 2026-12-16 · `—` · Added
+### #24 · 2026-12-16 · `8a1cfb1` · Added
 **Improvement suggestions in the training prompt.**
 - Asked for: a toggle "Include improvement suggestions" that adds "a suggestion section at the end of the prompt to make the dataset more fit for the task. It could be data extension techniques, padding, adding noise etc."
 - `train_prompt.js`: `TRAIN_TOGGLES` (checkbox options, off in `TRAIN_DEFAULTS`) and `suggestionLines()`, added after the Code section when `suggestions` is on: augmentation arguments per task, padding (grey square for classification on every split and at prediction; letterbox for detection and segmentation), noise / blur / JPEG copies, balance for classes at two thirds or less of the largest, `other` class or background images, and a closing **Dataset suggestions** list naming classes under 100 images. Steps 1, 3 and 4 are train split only.

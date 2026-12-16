@@ -22,7 +22,7 @@ Entries: 24 / 30
 
 ---
 
-### 2026-12-16 · `—` · Added
+### 2026-12-16 · `8a1cfb1` · Added
 **Include improvement suggestions** checkbox under the training options: adds a last prompt section with augmentation, padding, noise copies and class balance for the chosen task, naming the small and imbalanced classes; train split only. `train_prompt.js`, `test_train_prompt.js`, `analyze.html`, `analyze.js`, README; tests S29 and §1 (D-041).
 
 ### 2026-12-15 · `b271b75` · Docs
