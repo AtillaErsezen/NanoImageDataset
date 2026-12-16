@@ -1,7 +1,7 @@
 // Tests for train_prompt.js. Run: node --test test_train_prompt.js
 const test = require('node:test');
 const assert = require('node:assert');
-const { TRAIN_OPTIONS, TRAIN_DEFAULTS, buildTrainPrompt } = require('./train_prompt.js');
+const { TRAIN_OPTIONS, TRAIN_TOGGLES, TRAIN_DEFAULTS, buildTrainPrompt } = require('./train_prompt.js');
 
 const data = {
     root: '/home/me/Downloads',
@@ -9,8 +9,10 @@ const data = {
     duplicates: 1, broken: 1, shared: 0,
 };
 
-test('defaults are the first option of each list', () => {
-    assert.deepStrictEqual(TRAIN_DEFAULTS, { model: 'latest', size: 'n', split: '70-15-15', platform: 'kaggle', task: 'classify' });
+test('defaults are the first option of each list, toggles off', () => {
+    assert.deepStrictEqual(TRAIN_DEFAULTS, { model: 'latest', size: 'n', split: '70-15-15', platform: 'kaggle', task: 'classify', suggestions: false });
+    assert.deepStrictEqual(TRAIN_TOGGLES, { suggestions: 'Include improvement suggestions' });
+    assert.doesNotMatch(buildTrainPrompt({}, data), /## Suggestions/);
 });
 
 test('default prompt holds the dataset, the latest model and the split', () => {
@@ -29,8 +31,9 @@ test('default prompt holds the dataset, the latest model and the split', () => {
 
 test('every combination builds without gaps', () => {
     const keys = Object.keys(TRAIN_OPTIONS);
-    const combos = keys.reduce((acc, key) => acc.flatMap(o => TRAIN_OPTIONS[key].map(([v]) => ({ ...o, [key]: v }))), [{}]);
-    assert.strictEqual(combos.length, 4 * 5 * 4 * 5 * 3);
+    const combos = keys.reduce((acc, key) => acc.flatMap(o => TRAIN_OPTIONS[key].map(([v]) => ({ ...o, [key]: v }))), [{}])
+        .flatMap(o => [{ ...o, suggestions: false }, { ...o, suggestions: true }]);
+    assert.strictEqual(combos.length, 4 * 5 * 4 * 5 * 3 * 2);
     for (const o of combos) {
         const p = buildTrainPrompt(o, data);
         assert.doesNotMatch(p, /undefined|NaN|\[object/, JSON.stringify(o));
@@ -78,4 +81,35 @@ test('balanced, clean, one-class dataset', () => {
     assert.doesNotMatch(p, /imbalanced|dataset check found/);
     assert.match(p, /only one class, and classification needs at least two/);
     assert.doesNotMatch(buildTrainPrompt({ task: 'detect' }, one), /only one class/);
+});
+
+test('suggestions: last section, train split only, task-specific', () => {
+    const p = buildTrainPrompt({ suggestions: true }, data);
+    assert.match(p, /## Code\n[\s\S]*\n\n## Suggestions to improve the dataset\n/);
+    assert.ok(p.indexOf('## Suggestions') > p.indexOf('## Code'), 'at the end');
+    assert.match(p, /Steps 1, 3 and 4 change the train split only[^\n]*val and test keep the original images/);
+    assert.match(p, /\n1\. Augmentation: [^\n]*`auto_augment`/);
+    assert.match(p, /\n2\. Padding: pad each image to a square[^\n]*Do this for every split, and the same when predicting/);
+    assert.match(p, /\n3\. Noise: [^\n]*Gaussian noise, a slight blur or strong JPEG compression/);
+    assert.match(p, /\n4\. Balance: `cat` and `red_apple` have far fewer images[^\n]*Give them/);
+    assert.match(p, /\n5\. Real use: [^\n]*`other` class/);
+    assert.match(p, /collect more images for `golden_retriever`, `cat` and `red_apple` \(under 100 images each\)/);
+    const det = buildTrainPrompt({ suggestions: true, task: 'detect' }, data);
+    assert.match(det, /`mosaic`, `mixup`/);
+    assert.match(det, /letterbox padding/);
+    assert.match(det, /Copy the label file with each copy/);
+    assert.match(det, /\n5\. Background: suggest adding about 10% background images/);
+    assert.match(buildTrainPrompt({ suggestions: true, task: 'segment' }, data), /`copy_paste`/);
+});
+
+test('suggestions for a balanced dataset with big classes', () => {
+    const big = { ...data, classes: [['cat', 300], ['dog', 250]] };
+    const p = buildTrainPrompt({ suggestions: true }, big);
+    assert.match(p, /4\. Balance: the classes are balanced/);
+    assert.match(p, /such as collecting more varied images where results are weak\.$/);
+    const three = buildTrainPrompt({ suggestions: true }, { ...data, classes: [['cat', 300], ['dog', 150], ['fox', 60]] });
+    assert.match(three, /collect more images for `fox` \(under 100 images\), /);
+    assert.match(three, /`dog` and `fox` have far fewer/);
+    const one = buildTrainPrompt({ suggestions: true }, { ...data, classes: [['cat', 300], ['dog', 150]] });
+    assert.match(one, /`dog` has far fewer images than the largest class\. Give it extra augmented copies \(step 3\) until it has/);
 });

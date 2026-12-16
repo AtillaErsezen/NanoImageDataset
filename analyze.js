@@ -179,9 +179,17 @@ function setUpTraining() {
             showPrompt();
         });
     }
+    for (const key of Object.keys(TRAIN_TOGGLES)) {
+        $(`opt-${key}`).addEventListener('change', () => {
+            trainOptions[key] = $(`opt-${key}`).checked;
+            chrome.storage.local.set({ trainOptions });
+            showPrompt();
+        });
+    }
     chrome.storage.local.get('trainOptions', (res) => {
         for (const [key, value] of Object.entries(res.trainOptions || {})) {
             if (TRAIN_OPTIONS[key]?.some(([v]) => v === value)) trainOptions[key] = $(`opt-${key}`).value = value;
+            if (key in TRAIN_TOGGLES && typeof value === 'boolean') trainOptions[key] = $(`opt-${key}`).checked = value;
         }
         if (trainData) showPrompt();
     });

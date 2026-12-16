@@ -84,6 +84,7 @@ The **Train a YOLO model** section is under the report on the analysis page. It 
    - **Task**: classification (the default), object detection or instance segmentation. Classification uses the class folders as they are. For detection and segmentation, the script makes the boxes or masks itself with the open-vocabulary YOLOE model. Check these labels in the `label_check` folder before you trust the results.
    - **Split**: train / validation / test (70 / 15 / 15 or 80 / 10 / 10), or train / test only (80 / 20 or 70 / 30). With no validation split, the script validates on the test split, so the test score is not independent.
    - **Runs on**: a Kaggle notebook, Google Colab, or your computer with an NVIDIA GPU, an Apple Silicon Mac or only a CPU.
+   - **Include improvement suggestions** (off by default): adds a section at the end of the prompt on making the dataset fit the task better. It covers augmentation, padding images to a square, extra copies with noise or blur, and balancing small classes. These only change the training images, so the test score stays honest. The agent also ends its answer with what you should still do yourself, such as collecting more images for the classes it names.
 2. Click **Copy prompt**.
 3. Paste the prompt into a coding agent, for example Claude, ChatGPT or Copilot.
 

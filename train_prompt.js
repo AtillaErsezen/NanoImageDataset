@@ -36,7 +36,13 @@ const TRAIN_OPTIONS = {
     ],
 };
 
-const TRAIN_DEFAULTS = Object.fromEntries(Object.entries(TRAIN_OPTIONS).map(([key, list]) => [key, list[0][0]]));
+// Checkbox options, off by default
+const TRAIN_TOGGLES = { suggestions: 'Include improvement suggestions' };
+
+const TRAIN_DEFAULTS = {
+    ...Object.fromEntries(Object.entries(TRAIN_OPTIONS).map(([key, list]) => [key, list[0][0]])),
+    ...Object.fromEntries(Object.keys(TRAIN_TOGGLES).map(key => [key, false])),
+};
 
 const TASKS = {
     classify: { name: 'image classification', weights: '-cls', imgsz: 224, metrics: 'top-1 and top-5 accuracy, and per-class accuracy' },
@@ -135,6 +141,56 @@ const PLATFORMS = {
     ],
 };
 
+// Fewer images than this per class is flagged as small (a rough rule of thumb for fine-tuning)
+const SMALL_CLASS = 100;
+
+const AUGMENT = {
+    classify: '`fliplr`, `hsv_h` / `hsv_s` / `hsv_v`, `scale`, `erasing` and `auto_augment`',
+    detect: '`mosaic`, `mixup`, `fliplr`, `degrees`, `translate`, `scale` and `hsv_h` / `hsv_s` / `hsv_v`',
+    segment: '`mosaic`, `copy_paste`, `fliplr`, `degrees`, `translate`, `scale` and `hsv_h` / `hsv_s` / `hsv_v`',
+};
+
+const listNames = (names) => names.map(n => `\`${n}\``).join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+// Ways to make the dataset fit the task better, specific to the task and to this dataset
+function suggestionLines(o, classes) {
+    const largest = Math.max(...classes.map(([, count]) => count));
+    const behind = classes.filter(([, count]) => count * 1.5 <= largest).map(([name]) => name);
+    const small = classes.filter(([, count]) => count < SMALL_CLASS).map(([name]) => name);
+    return [
+        '',
+        '## Suggestions to improve the dataset',
+        'Steps 1, 3 and 4 change the train split only, after the split: val and test keep the original images, so their ' +
+        'scores stay honest. Make each step a setting that can be turned off, and say in your answer which ones you used.',
+        `1. Augmentation: set Ultralytics' training augmentation arguments for ${TASKS[o.task].name} on purpose, such as ` +
+        `${AUGMENT[o.task]} (check the docs for the current names and defaults). Turn horizontal flips off if a class ` +
+        'depends on left and right, such as text or signs.',
+        o.task === 'classify'
+            ? '2. Padding: pad each image to a square with a neutral grey border before resizing, so the object is not cropped ' +
+              'off (Ultralytics otherwise crops non-square images for classification). Do this for every split, and the ' +
+              'same when predicting new images, so all images are prepared alike.'
+            : '2. Padding: keep the letterbox padding Ultralytics uses (`rect=False` for training), so objects are not ' +
+              'stretched; check that the labels still match after any resizing.',
+        '3. Noise: Google Images results are mostly clean, sharp photos. Make one extra copy of some train images with ' +
+        'light Gaussian noise, a slight blur or strong JPEG compression (Pillow), so the model also copes with poor ' +
+        'photos. ' + (o.task === 'classify' ? 'Keep each copy in its own class folder.'
+            : 'Copy the label file with each copy; these changes do not move the objects.'),
+        behind.length
+            ? `4. Balance: ${listNames(behind)} ${behind.length > 1 ? 'have' : 'has'} far fewer images than the largest class. ` +
+              `Give ${behind.length > 1 ? 'them' : 'it'} extra augmented copies (step 3) until ${behind.length > 1 ? 'each has' : 'it has'} ` +
+              'at least two thirds of the largest class; never drop images from the large classes.'
+            : '4. Balance: the classes are balanced; keep them that way when you add copies.',
+        o.task === 'classify'
+            ? '5. Real use: if the model will also see images that belong to none of these classes, suggest an `other` ' +
+              'class with varied images, so it does not force every image into a class.'
+            : '5. Background: suggest adding about 10% background images with none of these objects and empty label ' +
+              'files, so the model learns what is not an object.',
+        'End your answer with a short **Dataset suggestions** list of what I should still do myself, with numbers' +
+        (small.length ? `: at least collect more images for ${listNames(small)} (under ${SMALL_CLASS} images${small.length > 1 ? ' each' : ''}), ` +
+            'with other search words, so the photos vary.' : ', such as collecting more varied images where results are weak.'),
+    ];
+}
+
 function localLines(root) {
     return [
         `- Take the dataset folder as a command-line argument, default \`${root}\`.`,
@@ -202,7 +258,8 @@ function buildTrainPrompt(options, data) {
         '- One file. Use the Python standard library, `ultralytics` and Pillow only.',
         '- Small, named functions. Comments only where the reason is not obvious.',
         '- Stop early with a clear message if the dataset folder is missing or a class has no images.',
+        ...(o.suggestions ? suggestionLines(o, data.classes) : []),
     ].join('\n');
 }
 
-if (typeof module !== 'undefined') module.exports = { TRAIN_OPTIONS, TRAIN_DEFAULTS, buildTrainPrompt };
+if (typeof module !== 'undefined') module.exports = { TRAIN_OPTIONS, TRAIN_TOGGLES, TRAIN_DEFAULTS, buildTrainPrompt };

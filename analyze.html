@@ -205,6 +205,33 @@
             color: inherit;
         }
 
+        .toggle {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2px 8px;
+            align-items: center;
+            margin: 0 0 16px;
+        }
+
+        .toggle input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--pine);
+        }
+
+        .toggle label {
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #suggestionsHint {
+            grid-column: 2;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
         #promptText {
             box-sizing: border-box;
             width: 100%;
@@ -280,6 +307,12 @@
                 <div><label for="opt-task">Task</label><select id="opt-task"></select></div>
                 <div><label for="opt-split">Split</label><select id="opt-split"></select></div>
                 <div><label for="opt-platform">Runs on</label><select id="opt-platform"></select></div>
+            </div>
+            <div class="toggle">
+                <input type="checkbox" id="opt-suggestions" aria-describedby="suggestionsHint">
+                <label for="opt-suggestions">Include improvement suggestions</label>
+                <span id="suggestionsHint">Adds a section on augmentation, padding, noise and class balance for this
+                    dataset.</span>
             </div>
             <textarea id="promptText" readonly aria-label="Prompt for the coding agent"></textarea>
             <div class="copy-row">

@@ -65,6 +65,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 | D-038 | New icon and popup, notice and report look | Accepted | 2026-12-11 |
 | D-039 | Analysis page gives a YOLO training prompt for a coding agent | Accepted | 2026-12-15 |
 | D-040 | Rename the project to NanoImageDataset | Accepted | 2026-12-15 |
+| D-041 | Training prompt can include dataset improvement suggestions | Accepted | 2026-12-16 |
 
 ---
 
@@ -394,6 +395,14 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 - **Decision:** The GitHub repository `FastImgDataset` is renamed to `NanoImageDataset`, and the README title and links use the new name. The extension's display name in `manifest.json` and the popup stays **One-Click Image Downloader**.
 - **Why:** The user asked for a name with "flash" or "lite" for speed, "nano" for size and "image dataset" for the task, and chose NanoImageDataset from the suggestions.
 - **Consequences:** GitHub redirects the old repository address and old clones' remotes, but a new repository named `FastImgDataset` would break the redirect. History entries in `archive.md` and `changelog.md` keep the old name.
+
+## D-041 — Training prompt can include dataset improvement suggestions
+
+- **Date:** 2026-12-16
+- **Status:** Accepted
+- **Decision:** Under the options on the analysis page, an **Include improvement suggestions** checkbox (off by default, kept in `trainOptions.suggestions`) adds a last section to the prompt, "Suggestions to improve the dataset": (1) augmentation through Ultralytics' training arguments for the chosen task; (2) padding: grey square padding for classification on every split and at prediction time, letterbox for detection and segmentation; (3) one extra noise, blur or JPEG copy of some train images; (4) balance: extra copies for classes with two thirds or less of the largest, named; (5) an `other` class (classification) or about 10% background images (detection, segmentation). Steps 1, 3 and 4 change the train split only; each is a setting the script can turn off. The agent ends its answer with a **Dataset suggestions** list, naming classes under 100 images.
+- **Why:** The user asked for a toggle that adds "a suggestion section at the end of the prompt to make the dataset more fit for the task. It could be data extension techniques, padding, adding noise etc." Google Images results are clean and centred, so augmentation and noise help the model on real photos. Keeping val and test original follows the product goal: the scores must be accurate.
+- **Consequences:** Off by default, so the prompt is unchanged unless ticked. 100 images per class is a rough rule of thumb, not an Ultralytics requirement. Augmentation argument names are given as examples, and the agent is told to check the docs.
 
 ---
 

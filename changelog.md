@@ -18,9 +18,12 @@ Short summary. Files touched. Related decision (D-xxx), if any.
 
 Types: **Added** · **Changed** · **Fixed** · **Removed** · **Docs** · **Chore**
 
-Entries: 23 / 30
+Entries: 24 / 30
 
 ---
+
+### 2026-12-16 · `—` · Added
+**Include improvement suggestions** checkbox under the training options: adds a last prompt section with augmentation, padding, noise copies and class balance for the chosen task, naming the small and imbalanced classes; train split only. `train_prompt.js`, `test_train_prompt.js`, `analyze.html`, `analyze.js`, README; tests S29 and §1 (D-041).
 
 ### 2026-12-15 · `b271b75` · Docs
 README rewritten in plainer language (humanizer pass): no bold labels or dashes in lists, shorter instruction steps. "How it works" now gives the right order for the search (URL `q` first, then the search box, D-028). Content otherwise unchanged. `README.md`.
