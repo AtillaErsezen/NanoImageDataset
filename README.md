@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/AtillaErsezen/NanoImageDataset/blob/main/assets/demo.mp4"><img src="https://raw.githubusercontent.com/AtillaErsezen/NanoImageDataset/main/assets/demo.jpg" alt="Watch the demo video" width="720"></a>
-  <br><sub>▶ Click to watch the 22s demo</sub>
+  <br><sub>▶ Click to watch the 20s demo</sub>
 </p>
 
 NanoImageDataset is a Chrome extension for building image classification datasets from Google Images. Turn it on and right-click an image. The image downloads at once into a folder named after your search, and Chrome shows no save dialog.

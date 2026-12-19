@@ -15,19 +15,18 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-19 · Added:** Automated end-to-end test, `npm test` (Playwright's Chromium with the extension loaded). No extension code changed. `package.json`, `package-lock.json`, `playwright.config.mjs`, `tests/e2e/`, `.gitignore` (D-042).
+**2026-12-19 · Docs:** New demo video and poster (`assets/demo.mp4`, `assets/demo.jpg`). No extension code changed (D-016).
 
 | Test | Why |
 |---|---|
-| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; now includes `npm test` |
-| `npm test` | The new test itself: must pass repeatedly, not just once |
-| [§4 Docs check](tests.md#4-docs-check) | README, Decisions, tests.md and logs changed |
+| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push |
+| [§4 Docs check](tests.md#4-docs-check) | Assets, Decisions and logs changed |
+| Video file check | 600 frames at 30 fps (20.0 s), H.264 + AAC; frames at known times show the planned scenes; frame 0 is the poster |
 
-Automated runs:
-- `npm test`: **8 / 8 pass** on three runs in a row (≈4 s each): S2, S3, S4, S18, S28 (Copy prompt with a stand-in clipboard), S29.
-- `python3 -m unittest test_analyze_dataset`: **OK**. `node --test test_train_prompt.js`: **11 / 11 pass**.
-- JS syntax and `manifest.json`: OK.
+Runs:
+- JS syntax and `manifest.json`: OK. `npm test`: **8 / 8 pass**. `test_analyze_dataset`: OK. `test_train_prompt`: **11 / 11 pass**.
+- Video: 600 frames, 20.00 s, 1920×1080 H.264 + 44.1 kHz AAC; frames 0, 1, 330 and 450 checked by eye.
 
 - [x] §1 Static checks
-- [x] `npm test` (3 runs)
 - [x] §4 Docs check
+- [x] Video file check

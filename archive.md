@@ -46,10 +46,36 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 | Rename to NanoImageDataset | 2026-12-15 | 1 |
 | Improvement suggestions | 2026-12-16 | 1 |
 | End-to-end tests | 2026-12-19 | 1 |
+| New demo video | 2026-12-19 | 1 |
 
 ---
 
 ## History
+
+### #26 · 2026-12-19 · `—` · Docs
+**New demo video and poster.**
+- `assets/demo.mp4` (20.0 s, 1920×1080, 30 fps, H.264 + AAC, ≈2.5 MB) and `assets/demo.jpg` (poster, ≈390 KB) replaced. README links are unchanged; the label now says "20s demo" (was 22s).
+- Made with the brag skill (its slim variant): an HTML page drawn frame by frame in Playwright's Chromium and encoded with ffmpeg, with music generated in numpy (C major, 120 BPM, cuts on the beat).
+- Reuses the product's own UI: `popup.html` and `analyze.html` with their scripts removed.
+- Scenes:
+  - hook: four manual steps × 500 images;
+  - the popup switch turning on;
+  - four right-clicks saving into `golden_retriever/` as `images.jpeg` to `images (3).jpeg`;
+  - **Analyze Dataset** with 3 classes, 245 images and the small `zebra` class highlighted;
+  - name, tagline and repository.
+- The search results are real golden retriever photos, all CC0 or public domain from Wikimedia Commons, so no credit is required:
+  - [Golden-retriever-dog.jpg](https://commons.wikimedia.org/wiki/File:Golden-retriever-dog.jpg): CC0, Karen Arnold
+  - [Golden-retriever-1827903 1920.jpg](https://commons.wikimedia.org/wiki/File:Golden-retriever-1827903_1920.jpg): CC0, RetyiRetyi
+  - [Image of golden retriever.jpg](https://commons.wikimedia.org/wiki/File:Image_of_golden_retriever.jpg): CC0, A throne man
+  - [Golden Retriever, Birmingham, United States (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Golden_Retriever,_Birmingham,_United_States_(Unsplash).jpg): CC0, Tanner Vines tannervee
+  - [Retriever 04.JPG](https://commons.wikimedia.org/wiki/File:Retriever_04.JPG): CC0, HTO
+  - [Galo.jpg](https://commons.wikimedia.org/wiki/File:Galo.jpg): Public domain, Alvaro
+  - [Sitting golden retriever.jpg](https://commons.wikimedia.org/wiki/File:Sitting_golden_retriever.jpg): CC0, Jiyoon Leee
+  - [Golden Retriever Swimming.jpg](https://commons.wikimedia.org/wiki/File:Golden_Retriever_Swimming.jpg): Public domain, AZOP
+- Everything else is placeholder data: an `example.com` search page, `/Users/you/Downloads`, and illustrative counts computed with the page's own rules.
+- The poster frame (11.8 s: the results and four saved files) is also frame 0 of the video. A first cut also showed the duplicate notice; that scene was dropped.
+- The video's source files are not committed: they are in the untracked `brag-output/` folder.
+- Decision D-016 (updated).
 
 ### #25 · 2026-12-19 · `34d6df5` · Added
 **Automated end-to-end test (Playwright).**

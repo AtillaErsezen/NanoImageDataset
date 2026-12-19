@@ -194,9 +194,9 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 
 ## D-016 — MIT license, README, demo video
 
-- **Date:** 2026-09-20 (`6fe6fe2`, `db11e3b`), 2026-10-27 (`8120918`)
+- **Date:** 2026-09-20 (`6fe6fe2`, `db11e3b`), 2026-10-27 (`8120918`); video replaced 2026-12-19
 - **Status:** Accepted
-- **Decision:** Publish under MIT. README covers install, usage, download-path limits and permissions. A 22 s demo video and poster image live in `assets/`.
+- **Decision:** Publish under MIT. README covers install, usage, download-path limits and permissions. A 22 s demo video and poster image live in `assets/`. On 2026-12-19 the video was remade to show the current product (on/off switch, browser file names, Analyze Dataset) in 20 s, reusing the extension's own pages, with real CC0 / public-domain photos from Wikimedia Commons as the search results; the poster is also the video's first frame so it shows as the thumbnail everywhere.
 - **Why:** Make the project usable and understandable by others. *(inferred)*
 
 ## D-017 — Keep project docs: Decisions, changelog, archive, tests, related tests
