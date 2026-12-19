@@ -22,7 +22,7 @@ Entries: 25 / 30
 
 ---
 
-### 2026-12-19 · `—` · Added
+### 2026-12-19 · `34d6df5` · Added
 Automated end-to-end test, `npm test`: Playwright's Chromium with the extension loaded, real right-click downloads from a local test page, and **Analyze Dataset** checked against the files on disk (with and without file access, after disk changes and a new download), plus the training prompt. Covers S2, S3, S4, S18, S28, S29. `package.json`, `playwright.config.mjs`, `tests/e2e/`, `.gitignore`, `tests.md`, `related tests.md`, README (D-042).
 
 ### 2026-12-16 · `8a1cfb1` · Added

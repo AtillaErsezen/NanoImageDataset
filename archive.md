@@ -51,7 +51,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #25 · 2026-12-19 · `—` · Added
+### #25 · 2026-12-19 · `34d6df5` · Added
 **Automated end-to-end test (Playwright).**
 - `package.json` (dev-only `@playwright/test` 1.65.2; scripts `test`, `test:headed`), `package-lock.json`, `playwright.config.mjs`; `.gitignore` adds `node_modules/`, `test-results/`, `playwright-report/`, `.DS_Store`.
 - `tests/e2e/extension.mjs`:
