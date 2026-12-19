@@ -22,7 +22,7 @@ Entries: 27 / 30
 
 ---
 
-### 2026-12-19 · `—` · Chore
+### 2026-12-19 · `30026f1` · Chore
 `.gitignore` now ignores `brag-output/`, the demo video's local source and renders (frames, photos, plan). `.gitignore`.
 
 ### 2026-12-19 · `d6a16da` · Docs
