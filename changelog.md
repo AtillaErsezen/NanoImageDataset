@@ -22,7 +22,7 @@ Entries: 29 / 30
 
 ---
 
-### 2026-12-19 · `—` · Docs
+### 2026-12-19 · `031b9a6` · Docs
 `tests.md` §1 adds a `node_modules/` check: `npm ls` shows the test dependencies installed and matching the lock file, nothing under `node_modules/` is tracked by git, and `.gitignore` covers it. `tests.md`, `related tests.md`.
 
 ### 2026-12-19 · `132cd7c` · Chore
