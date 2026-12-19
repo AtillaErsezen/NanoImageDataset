@@ -22,7 +22,7 @@ Entries: 26 / 30
 
 ---
 
-### 2026-12-19 · `—` · Docs
+### 2026-12-19 · `d6a16da` · Docs
 New 20 s demo video and poster, made with the brag skill. It shows the current product: the popup switch, right-click saves of real (CC0 / public-domain) golden retriever photos into `golden_retriever/` with the browser's own file names, and **Analyze Dataset** with counts and imbalance. Same file names and links; the README label now says 20s. `assets/demo.mp4`, `assets/demo.jpg`, README (D-016).
 
 ### 2026-12-19 · `34d6df5` · Added

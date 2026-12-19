@@ -52,7 +52,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #26 · 2026-12-19 · `—` · Docs
+### #26 · 2026-12-19 · `d6a16da` · Docs
 **New demo video and poster.**
 - `assets/demo.mp4` (20.0 s, 1920×1080, 30 fps, H.264 + AAC, ≈2.5 MB) and `assets/demo.jpg` (poster, ≈390 KB) replaced. README links are unchanged; the label now says "20s demo" (was 22s).
 - Made with the brag skill (its slim variant): an HTML page drawn frame by frame in Playwright's Chromium and encoded with ffmpeg, with music generated in numpy (C major, 120 BPM, cuts on the beat).
