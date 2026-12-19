@@ -18,9 +18,12 @@ Short summary. Files touched. Related decision (D-xxx), if any.
 
 Types: **Added** · **Changed** · **Fixed** · **Removed** · **Docs** · **Chore**
 
-Entries: 28 / 30
+Entries: 29 / 30
 
 ---
+
+### 2026-12-19 · `—` · Docs
+`tests.md` §1 adds a `node_modules/` check: `npm ls` shows the test dependencies installed and matching the lock file, nothing under `node_modules/` is tracked by git, and `.gitignore` covers it. `tests.md`, `related tests.md`.
 
 ### 2026-12-19 · `132cd7c` · Chore
 `.gitignore` now ignores `.claude/`, local Claude Code settings. `.gitignore`.

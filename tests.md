@@ -44,6 +44,12 @@ End-to-end test (≈5 s): Playwright's Chromium with this folder loaded as an ex
 npm test
 ```
 
+`node_modules/` check: the test dependencies must be installed and match `package-lock.json`, and the folder must never be committed (it is in `.gitignore`).
+
+```bash
+npm ls --depth=0 && test -z "$(git ls-files node_modules)" && git check-ignore -q node_modules && echo "node_modules OK"
+```
+
 ```bash
 git status --short
 ```
@@ -63,6 +69,7 @@ git status --short
     - a new download appears as a new class.
   - **S28:** the prompt lists every class with its count and the folder; **Copy prompt** copies it.
   - **S29:** the suggestions section appears and goes away with the checkbox.
+- [ ] `node_modules OK`: `npm ls` lists `@playwright/test` with no `missing`, `invalid` or `extraneous` packages (if not, run `npm ci`), no file under `node_modules/` is tracked by git, and `.gitignore` covers it
 - [ ] `git status` shows only the files you meant to change. No `.DS_Store`, downloaded test images or secrets.
 - [ ] No leftover `console.log` / `debugger` you didn't mean to ship: `grep -n "console.log\|debugger" *.js`
 

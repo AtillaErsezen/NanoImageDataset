@@ -52,6 +52,11 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
+### #29 · 2026-12-19 · `—` · Docs
+**`node_modules/` check before pushing.**
+- `tests.md` §1: one command, `npm ls --depth=0`, then checks that `git ls-files node_modules` is empty and `git check-ignore node_modules` matches; prints `node_modules OK`. Plus a checkbox saying what to do if it fails (`npm ci`).
+- Checked: passes on this repo; fails in a scratch repo with a file under `node_modules/` committed.
+
 ### #28 · 2026-12-19 · `132cd7c` · Chore
 **Ignore local Claude Code settings.**
 - `.gitignore` adds `.claude/` (local `settings.json`; never tracked).

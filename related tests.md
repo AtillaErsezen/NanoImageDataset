@@ -15,18 +15,15 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-19 · Docs:** New demo video and poster (`assets/demo.mp4`, `assets/demo.jpg`). No extension code changed (D-016).
+**2026-12-19 · Docs:** `tests.md` §1 gets a `node_modules/` check (installed and matching the lock file, never tracked, ignored). No code changed.
 
 | Test | Why |
 |---|---|
-| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push |
-| [§4 Docs check](tests.md#4-docs-check) | Assets, Decisions and logs changed |
-| Video file check | 600 frames at 30 fps (20.0 s), H.264 + AAC; frames at known times show the planned scenes; frame 0 is the poster |
+| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; now includes the `node_modules/` check |
+| [§4 Docs check](tests.md#4-docs-check) | `tests.md` and logs changed |
 
 Runs:
-- JS syntax and `manifest.json`: OK. `npm test`: **8 / 8 pass**. `test_analyze_dataset`: OK. `test_train_prompt`: **11 / 11 pass**.
-- Video: 600 frames, 20.00 s, 1920×1080 H.264 + 44.1 kHz AAC; frames 0, 1, 330 and 450 checked by eye.
+- New check: `node_modules OK` on this repo; fails as it should in a scratch repo with a committed `node_modules/` file.
 
-- [x] §1 Static checks
+- [x] §1 node_modules check
 - [x] §4 Docs check
-- [x] Video file check
