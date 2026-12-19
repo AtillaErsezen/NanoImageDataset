@@ -52,6 +52,10 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
+### #27 · 2026-12-19 · `—` · Chore
+**Ignore the demo video's source folder.**
+- `.gitignore` adds `brag-output/`: the composition, downloaded photos, plan, share copy and rendered frames from making the demo video (#26). They stay local only.
+
 ### #26 · 2026-12-19 · `d6a16da` · Docs
 **New demo video and poster.**
 - `assets/demo.mp4` (20.0 s, 1920×1080, 30 fps, H.264 + AAC, ≈2.5 MB) and `assets/demo.jpg` (poster, ≈390 KB) replaced. README links are unchanged; the label now says "20s demo" (was 22s).

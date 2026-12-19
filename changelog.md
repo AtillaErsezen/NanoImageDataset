@@ -18,9 +18,12 @@ Short summary. Files touched. Related decision (D-xxx), if any.
 
 Types: **Added** · **Changed** · **Fixed** · **Removed** · **Docs** · **Chore**
 
-Entries: 26 / 30
+Entries: 27 / 30
 
 ---
+
+### 2026-12-19 · `—` · Chore
+`.gitignore` now ignores `brag-output/`, the demo video's local source and renders (frames, photos, plan). `.gitignore`.
 
 ### 2026-12-19 · `d6a16da` · Docs
 New 20 s demo video and poster, made with the brag skill. It shows the current product: the popup switch, right-click saves of real (CC0 / public-domain) golden retriever photos into `golden_retriever/` with the browser's own file names, and **Analyze Dataset** with counts and imbalance. Same file names and links; the README label now says 20s. `assets/demo.mp4`, `assets/demo.jpg`, README (D-016).
