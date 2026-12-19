@@ -6,3 +6,6 @@ playwright-report/
 
 # Demo video source and renders (brag skill)
 brag-output/
+
+# Local Claude Code settings
+.claude/

@@ -18,9 +18,12 @@ Short summary. Files touched. Related decision (D-xxx), if any.
 
 Types: **Added** · **Changed** · **Fixed** · **Removed** · **Docs** · **Chore**
 
-Entries: 27 / 30
+Entries: 28 / 30
 
 ---
+
+### 2026-12-19 · `—` · Chore
+`.gitignore` now ignores `.claude/`, local Claude Code settings. `.gitignore`.
 
 ### 2026-12-19 · `30026f1` · Chore
 `.gitignore` now ignores `brag-output/`, the demo video's local source and renders (frames, photos, plan). `.gitignore`.

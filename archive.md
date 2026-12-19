@@ -52,6 +52,10 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
+### #28 · 2026-12-19 · `—` · Chore
+**Ignore local Claude Code settings.**
+- `.gitignore` adds `.claude/` (local `settings.json`; never tracked).
+
 ### #27 · 2026-12-19 · `30026f1` · Chore
 **Ignore the demo video's source folder.**
 - `.gitignore` adds `brag-output/`: the composition, downloaded photos, plan, share copy and rendered frames from making the demo video (#26). They stay local only.
