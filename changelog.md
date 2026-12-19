@@ -22,7 +22,7 @@ Entries: 28 / 30
 
 ---
 
-### 2026-12-19 · `—` · Chore
+### 2026-12-19 · `132cd7c` · Chore
 `.gitignore` now ignores `.claude/`, local Claude Code settings. `.gitignore`.
 
 ### 2026-12-19 · `30026f1` · Chore

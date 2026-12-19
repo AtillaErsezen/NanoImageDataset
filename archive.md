@@ -52,7 +52,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #28 · 2026-12-19 · `—` · Chore
+### #28 · 2026-12-19 · `132cd7c` · Chore
 **Ignore local Claude Code settings.**
 - `.gitignore` adds `.claude/` (local `settings.json`; never tracked).
 
