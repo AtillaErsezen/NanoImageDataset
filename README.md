@@ -98,6 +98,19 @@ The prompt includes your class names, the image count for each class and your do
 - `popup.js` and `popup.html` are the settings: the on/off switch, the folder and file name fields with the "Saves to" preview, and the **Analyze Dataset** button.
 - `analyze.html` and `analyze.js` find the download folder from the extension's downloads and read the class folders through `file://` URLs.
 - `train_prompt.js` builds the training prompt from the options and the report. `test_train_prompt.js` tests it with `node --test`.
+- `tests/e2e/` holds the end-to-end test. It starts Chromium with the extension loaded, right-clicks images on a local test page, and checks **Analyze Dataset** against the files on disk.
+
+## Run the tests
+
+You don't need any of this to use the extension. To run the end-to-end test, install the test tools once, then run it:
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+`npm run test:headed` shows the browser while it runs. [tests.md](tests.md) has the full list of checks to run before a push.
 
 ## Permissions
 

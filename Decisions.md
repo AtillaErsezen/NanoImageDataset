@@ -66,6 +66,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 | D-039 | Analysis page gives a YOLO training prompt for a coding agent | Accepted | 2026-12-15 |
 | D-040 | Rename the project to NanoImageDataset | Accepted | 2026-12-15 |
 | D-041 | Training prompt can include dataset improvement suggestions | Accepted | 2026-12-16 |
+| D-042 | End-to-end tests with Playwright and its bundled Chromium | Accepted | 2026-12-19 |
 
 ---
 
@@ -403,6 +404,32 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 - **Decision:** Under the options on the analysis page, an **Include improvement suggestions** checkbox (off by default, kept in `trainOptions.suggestions`) adds a last section to the prompt, "Suggestions to improve the dataset": (1) augmentation through Ultralytics' training arguments for the chosen task; (2) padding: grey square padding for classification on every split and at prediction time, letterbox for detection and segmentation; (3) one extra noise, blur or JPEG copy of some train images; (4) balance: extra copies for classes with two thirds or less of the largest, named; (5) an `other` class (classification) or about 10% background images (detection, segmentation). Steps 1, 3 and 4 change the train split only; each is a setting the script can turn off. The agent ends its answer with a **Dataset suggestions** list, naming classes under 100 images.
 - **Why:** The user asked for a toggle that adds "a suggestion section at the end of the prompt to make the dataset more fit for the task. It could be data extension techniques, padding, adding noise etc." Google Images results are clean and centred, so augmentation and noise help the model on real photos. Keeping val and test original follows the product goal: the scores must be accurate.
 - **Consequences:** Off by default, so the prompt is unchanged unless ticked. 100 images per class is a rough rule of thumb, not an Ultralytics requirement. Augmentation argument names are given as examples, and the agent is told to check the docs.
+
+## D-042 — End-to-end tests with Playwright and its bundled Chromium
+
+- **Date:** 2026-12-19
+- **Status:** Accepted
+- **Decision:** Commit an automated end-to-end test, `npm test`.
+  - **Files:** `package.json` (dev-only `@playwright/test`, pinned), `playwright.config.mjs`, `tests/e2e/extension.mjs` (helpers) and `tests/e2e/analyze.spec.mjs`.
+  - **Setup:** it launches Playwright's Chromium with this folder loaded as an unpacked extension and a fresh profile whose download folder is a temp directory. It also runs a local page shaped like Google Images: the query in `?q=` and in a `q` box, and loaded 4×4 PNG results, each with different content.
+  - **What it drives:**
+    - the popup switch;
+    - real right-click downloads into class folders;
+    - **Analyze Dataset**, without and then with file access;
+    - the training prompt;
+    - disk changes followed by **Refresh**: own image, identical copy, broken file, image in two classes, deleted file, unrelated folder;
+    - a new download.
+  - **Commands:** `npm test` runs it headless (about 4 s); `npm run test:headed` shows the browser.
+- **Why:** The manual Chrome runs in `related tests.md` were already done with Playwright by hand, but nothing was committed, so they couldn't be repeated. Analyze Dataset depends on real Chrome behavior: the download list, `file://` reads and the file-access setting. A mocked browser can't check those.
+- **Details:**
+  - Branded Google Chrome no longer accepts `--load-extension`, so the bundled Chromium is used (`channel: 'chromium'`, which also runs extensions headless).
+  - Playwright normally captures downloads and renames them to random ids. The test hands them back to Chrome (`Browser.setDownloadBehavior: default` over CDP), so `onDeterminingFilename` and the class folders work as for a user.
+  - Extensions loaded with `--load-extension` start with **Allow access to file URLs** on, and a change to it applies only after a restart ("Changes to this setting will be applied once Chromium restarts"). The test switches it on `chrome://extensions` (`#allow-on-file-urls`) and restarts Chromium on the same profile. That also shows the switch and the download list survive a restart.
+  - Test images are 4×4, not 1×1: `content.js` skips 1-pixel images as Google's unloaded placeholders (D-029).
+- **Consequences:**
+  - Amends D-001: the extension still has no build step or runtime dependencies. `package.json` and the git-ignored `node_modules/` are for testing only and aren't needed to install the extension.
+  - Covers S2, S3, S4, S18, S28 (except your own clipboard) and S29. The rest of §2 and §3 stays manual for now.
+  - Every fix to these flows should add a case here as well as in `tests.md`.
 
 ---
 

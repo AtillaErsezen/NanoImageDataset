@@ -1,0 +1,12 @@
+{
+  "name": "fast-img-dataset",
+  "private": true,
+  "description": "Dev tooling for the One-Click Image Downloader Chrome extension (not needed to use the extension).",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "HEADED=1 playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

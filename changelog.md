@@ -18,9 +18,12 @@ Short summary. Files touched. Related decision (D-xxx), if any.
 
 Types: **Added** · **Changed** · **Fixed** · **Removed** · **Docs** · **Chore**
 
-Entries: 24 / 30
+Entries: 25 / 30
 
 ---
+
+### 2026-12-19 · `—` · Added
+Automated end-to-end test, `npm test`: Playwright's Chromium with the extension loaded, real right-click downloads from a local test page, and **Analyze Dataset** checked against the files on disk (with and without file access, after disk changes and a new download), plus the training prompt. Covers S2, S3, S4, S18, S28, S29. `package.json`, `playwright.config.mjs`, `tests/e2e/`, `.gitignore`, `tests.md`, `related tests.md`, README (D-042).
 
 ### 2026-12-16 · `8a1cfb1` · Added
 **Include improvement suggestions** checkbox under the training options: adds a last prompt section with augmentation, padding, noise copies and class balance for the chosen task, naming the small and imbalanced classes; train split only. `train_prompt.js`, `test_train_prompt.js`, `analyze.html`, `analyze.js`, README; tests S29 and §1 (D-041).

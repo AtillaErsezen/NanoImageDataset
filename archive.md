@@ -16,7 +16,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 |---|---|
 | Name | NanoImageDataset (repo `NanoImageDataset`, `FastImgDataset` until #22); extension name One-Click Image Downloader |
 | What | Chrome extension (Manifest V3) that downloads an image on right-click, sorted into a per-class folder named after the Google search query |
-| Stack | Vanilla JavaScript, no build step, no dependencies; Python 3 standard library for the analysis script |
+| Stack | Vanilla JavaScript, no build step, no runtime dependencies; Python 3 standard library for the analysis script; dev only: Playwright end-to-end tests (`npm test`, from #25) |
 | Files | `manifest.json`, `background.js` (service worker), `content.js` (content script), `popup.html` / `popup.js` (settings), `analyze.html` / `analyze.js` (analysis page), `train_prompt.js` + `test_train_prompt.js` (training prompt), `analyze_dataset.py` + `test_analyze_dataset.py` (analysis script), `icons/` (extension icon), `assets/` (demo media) |
 | Permissions | `downloads`, `storage` |
 | Storage keys (`chrome.storage.local`) | `isActive`, `folderName`, `fileName`, `trainOptions` (`counters` until #20) |
@@ -45,10 +45,37 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 | Training prompt | 2026-12-15 | 1 |
 | Rename to NanoImageDataset | 2026-12-15 | 1 |
 | Improvement suggestions | 2026-12-16 | 1 |
+| End-to-end tests | 2026-12-19 | 1 |
 
 ---
 
 ## History
+
+### #25 · 2026-12-19 · `—` · Added
+**Automated end-to-end test (Playwright).**
+- `package.json` (dev-only `@playwright/test` 1.65.2; scripts `test`, `test:headed`), `package-lock.json`, `playwright.config.mjs`; `.gitignore` adds `node_modules/`, `test-results/`, `playwright-report/`, `.DS_Store`.
+- `tests/e2e/extension.mjs`:
+  - Launches Playwright's Chromium with the unpacked extension and a fresh profile whose download folder is a temp directory.
+  - Hands downloads back to Chrome over CDP so files keep their class folders.
+  - Can restart Chromium on the same profile.
+  - Switches **Allow access to file URLs** on `chrome://extensions`.
+  - Serves a fake image-search page whose results are distinct 4×4 PNGs.
+- `tests/e2e/analyze.spec.mjs`: 8 tests in order:
+  - empty report;
+  - popup switch label (S2);
+  - right-click downloads into `golden_retriever/`, `cat/`, `zebra/` (S3, S4);
+  - the file-access message when it is off (S18);
+  - exact counts, shares and statistics when it is on (S18);
+  - prompt content, **Copy prompt** and the suggestions checkbox (S28, S29);
+  - **Refresh** after disk changes: own image, identical copy, non-image, image in two classes, deleted file, unrelated folder (S18);
+  - a new download as a new class (S18).
+- Found while writing it, none a product bug:
+  - Playwright renames downloads unless they are handed back to Chrome.
+  - 1×1 test images are rightly skipped as placeholders (D-029).
+  - For command-line extensions, Chromium applies the file-access switch only after a restart.
+- Checked: `npm test` 8 / 8 on three runs in a row (≈4 s each); `test_analyze_dataset` OK; `test_train_prompt` 11 / 11.
+- Ported from an earlier, unpushed Playwright test for a separate Class Distribution page. That page was dropped because Analyze Dataset already does its job.
+- Decision D-042.
 
 ### #24 · 2026-12-16 · `8a1cfb1` · Added
 **Improvement suggestions in the training prompt.**

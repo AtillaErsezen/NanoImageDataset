@@ -15,20 +15,19 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-16 · Added:** **Include improvement suggestions** checkbox for the training prompt. `train_prompt.js`, `test_train_prompt.js`, `analyze.html`, `analyze.js` (D-041).
+**2026-12-19 · Added:** Automated end-to-end test, `npm test` (Playwright's Chromium with the extension loaded). No extension code changed. `package.json`, `package-lock.json`, `playwright.config.mjs`, `tests/e2e/`, `.gitignore` (D-042).
 
 | Test | Why |
 |---|---|
-| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; `test_train_prompt` covers the new section |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S29 | The new checkbox |
-| [§2](tests.md#2-smoke-test-in-chrome-5-min) S28 | The other options and Copy prompt still work |
-| [§4 Docs check](tests.md#4-docs-check) | README, Decisions and logs changed |
+| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; now includes `npm test` |
+| `npm test` | The new test itself: must pass repeatedly, not just once |
+| [§4 Docs check](tests.md#4-docs-check) | README, Decisions, tests.md and logs changed |
 
 Automated runs:
-- `node --test test_train_prompt.js`: **11 / 11 pass** (2,400 option combinations).
-- Chromium 1248, extension loaded unpacked, real downloads in two classes: S29 **pass** (off by default, section at the end when ticked, follows the task, removed when unticked, kept after reload, no console errors).
+- `npm test`: **8 / 8 pass** on three runs in a row (≈4 s each): S2, S3, S4, S18, S28 (Copy prompt with a stand-in clipboard), S29.
+- `python3 -m unittest test_analyze_dataset`: **OK**. `node --test test_train_prompt.js`: **11 / 11 pass**.
+- JS syntax and `manifest.json`: OK.
 
 - [x] §1 Static checks
-- [x] S29 (automated)
-- [ ] S28 Copy prompt in your Chrome (clipboard)
+- [x] `npm test` (3 runs)
 - [x] §4 Docs check

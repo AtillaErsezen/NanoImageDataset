@@ -1,6 +1,6 @@
 # Tests
 
-Checks to run **before every push**. The project has no automated test suite yet (see [Decisions.md](Decisions.md) D-001), so this is a short static check plus a manual smoke test in Chrome.
+Checks to run **before every push**: static checks and unit tests, an automated end-to-end test in Chromium (§1, see [Decisions.md](Decisions.md) D-042), and a manual smoke test in Chrome for what the automated test doesn't cover yet.
 
 List the tests that cover your current change in [related tests.md](related%20tests.md), and run them before each push.
 
@@ -12,8 +12,9 @@ List the tests that cover your current change in [related tests.md](related%20te
 | Any `.js`, `.html` or `manifest.json` | §1, §2 and §4 (≈5 min) |
 | Naming, duplicate check or download logic (`background.js`) | §1, §2, §3 and §4 |
 | `analyze_dataset.py` | §1 and §4 |
-| `analyze.html` / `analyze.js` | §1, §2 S18, S28, S29 and §4 |
-| `train_prompt.js` | §1, §2 S28, S29 and §4 |
+| `analyze.html` / `analyze.js` | §1 (including `npm test`), §2 S28 clipboard in your Chrome, and §4 |
+| `train_prompt.js` | §1 (including `npm test`), §2 S28 clipboard in your Chrome, and §4 |
+| `tests/e2e/`, `package.json`, `playwright.config.mjs` | §1 and §4 |
 
 ---
 
@@ -37,6 +38,12 @@ python3 -m unittest -v test_analyze_dataset
 node --test test_train_prompt.js
 ```
 
+End-to-end test (≈5 s): Playwright's Chromium with this folder loaded as an extension, real right-click downloads from a local test page, and **Analyze Dataset** checked against the files on disk. First time only: `npm install`, then `npx playwright install chromium`. Use `npm run test:headed` to watch it.
+
+```bash
+npm test
+```
+
 ```bash
 git status --short
 ```
@@ -45,6 +52,17 @@ git status --short
 - [ ] `manifest.json` is valid JSON
 - [ ] `test_analyze_dataset` passes: counts only real images (by content), identical files once; reports duplicates, broken files and images shared between classes; shares and imbalance; skips hidden and empty folders
 - [ ] `test_train_prompt` passes: the default prompt (latest model, classification, 70/15/15, Kaggle) holds the classes, counts, folder and problems; every option combination builds without `undefined` or `NaN`; weight names per model, size and task; labels only for detection and segmentation; a split without val says the test score is not independent; the suggestions section only when the toggle is on, last, train-split-only, with the task's augmentation and the dataset's small and imbalanced classes named
+- [ ] `npm test` passes (`8 passed`), covering:
+  - **S2:** clicking the switch label turns it on and saves it.
+  - **S3, S4:** right-click saves into one lowercased folder per search, with the browser's file names.
+  - **S18:**
+    - "No images yet" before any download;
+    - the "Allow access to file URLs" message when it is off;
+    - exact counts, shares and min/max/mean/imbalance once it is on, with the download folder shown;
+    - after **Refresh**, your own image is counted, an identical copy counted once, a non-image listed, an image in two classes listed, a deleted file no longer counted and an unrelated folder ignored;
+    - a new download appears as a new class.
+  - **S28:** the prompt lists every class with its count and the folder; **Copy prompt** copies it.
+  - **S29:** the suggestions section appears and goes away with the checkbox.
 - [ ] `git status` shows only the files you meant to change. No `.DS_Store`, downloaded test images or secrets.
 - [ ] No leftover `console.log` / `debugger` you didn't mean to ship: `grep -n "console.log\|debugger" *.js`
 
