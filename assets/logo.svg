@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#F26A00"/>
+  <path id="bolt" d="M69 13 19 69h25l-9 45 52-61H61z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Image database, in front of the bolt; the orange outline keeps the two apart -->
+  <g id="db">
+    <path d="M65 74v32c0 6.500 11 11 25 11s25-4.500 25-11V74c0-6.500-11-11-25-11s-25 4.500-25 11z" fill="#fff" stroke="#F26A00" stroke-width="11" paint-order="stroke"/>
+    <path id="lid" d="M63 74.500c1 6.500 12 11 27 11s26-4.500 27-11" fill="none" stroke="#F26A00" stroke-width="4"/>
+    <g id="picture" fill="#F26A00">
+      <circle cx="103" cy="93" r="3.800"/>
+      <path d="M73 109 84 94l7.500 9.500 4-4.500 10 9.500c-4 2.500-10 3.800-15.500 3.800s-13-1-17-3.300z" stroke="#F26A00" stroke-width="1.500" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

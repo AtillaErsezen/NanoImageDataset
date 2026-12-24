@@ -22,6 +22,9 @@ Entries: 30 / 30
 
 ---
 
+### 2026-12-24 · `—` · Changed / Added
+New logo: an image database in front of the lightning bolt. Five Chrome Web Store screenshots, and the demo video remade in white and orange. Version 1.2. `assets/`, `icons/`, `manifest.json`, `tests.md` (D-045).
+
 ### 2026-12-24 · `c85cdde` · Changed
 White and orange theme, a white lightning bolt on orange as the icon, and version 1.1. `popup.html`, `popup.js`, `analyze.html`, `content.js`, `background.js`, `manifest.json`, `icons/`, `assets/store-icon128.png`, `tests.md` (D-044).
 
@@ -108,6 +111,3 @@ Files are now named with a zero-padded per-class counter (`name_001.jpg`) instea
 
 ### 2026-03-24 · `03cc821` · Added / Removed
 Auto subfolder from the Google search query, lowercased with spaces → `_`. Removed the `QuickSaves` default folder, the install-time defaults/badge, and CSS `background-image` detection. `background.js`, `content.js`, `popup.html` (D-006, D-007, D-008, D-009).
-
-### 2026-03-24 · `cb1e375` · Added / Changed
-Settings popup with a custom **Download Subfolder** field; the icon now opens the popup instead of toggling. Default folder `QuickSaves`. `background.js`, `manifest.json`, `popup.html`, `popup.js` (D-005).

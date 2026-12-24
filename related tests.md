@@ -15,18 +15,19 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-24 · White and orange theme (D-044):** new colours in the popup, analysis page, duplicate notice and badge; lightning bolt icon; version 1.1. No behaviour changed.
+**2026-12-24 · New logo, store screenshots, demo video (D-045):** new icons and version 1.2; `assets/` media replaced. No code changed.
 
 | Test | Why |
 |---|---|
-| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; `npm test` covers the popup, saving and the analysis page |
-| §2 S10, S25 | Icon and duplicate notice look |
+| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; `manifest.json` changed |
+| §2 S10 | New icon |
 | [§4 Docs check](tests.md#4-docs-check) | Logs changed |
 
 Runs:
-- `npm test`: on this repo and on the contents of the 1.1 store ZIP. Delete `__pycache__/` first, or run Python with `-B`: Chrome reserves names that start with `_` in an extension's folder, and S18 then times out.
-- S10, S25: checked in Chromium screenshots of the popup, report, notice and icons, not by hand in Chrome's toolbar.
+- `npm test`: on this repo and on the contents of the 1.2 store ZIP. Delete `__pycache__/` first, or run Python with `-B`: Chrome reserves names that start with `_` in an extension's folder, and S18 then times out.
+- Intermittent: in this folder, 2 of 7 `npm test` runs timed out waiting for the extension after a Chromium restart (S18); the other 5 passed, as did the ZIP and 6 of 6 runs on a clean copy of the previous commit. Cause not found; run it again if it happens.
+- S10: checked in rendered images at every size, not by hand in Chrome's toolbar.
 
 - [x] §1 Static checks
-- [x] §2 S10, S25 (screenshots)
+- [x] §2 S10 (rendered images)
 - [x] §4 Docs check

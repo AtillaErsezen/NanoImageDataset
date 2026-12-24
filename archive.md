@@ -28,6 +28,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.2 | 2026-12-24 | Logo with an image database (#32). |
 | 1.1 | 2026-12-24 | White and orange theme, lightning bolt icon (#31). |
 | 1.0 | 2026-03-21 | Set in the first commit; not bumped until 1.1 (see Decisions Q-007). |
 
@@ -50,10 +51,18 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 | New demo video | 2026-12-19 | 1 |
 | Chrome Web Store prep | 2026-12-24 | 1 |
 | White and orange theme | 2026-12-24 | 1 |
+| New logo, store screenshots, video | 2026-12-24 | 1 |
 
 ---
 
 ## History
+
+### #32 · 2026-12-24 · `—` · Changed / Added
+**Logo with an image database, store screenshots, video remade, version 1.2 (D-045).**
+- `assets/logo.svg`, `assets/logo-small.svg`: new logo sources. `icons/` and `assets/store-icon128.png` are rendered from them.
+- `assets/store/`: five 1280×800 Chrome Web Store screenshots.
+- `assets/demo.mp4` (20.0 s, 1920×1080, 30 fps, H.264 + AAC, ≈5.4 MB) and `assets/demo.jpg`: white and orange, current UI, new logo. Same scenes, timing and music.
+- `manifest.json`: version 1.1 → 1.2. `tests.md`: S10 describes the new icon.
 
 ### #31 · 2026-12-24 · `c85cdde` · Changed
 **White and orange theme, lightning bolt icon, version 1.1 (D-044).**

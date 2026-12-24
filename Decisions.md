@@ -449,7 +449,17 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 - **Status:** Accepted
 - **Decision:** The whole extension is white and orange: bright orange `#F26A00` for the icon, switch, bars and accents; deep orange `#C24400` for buttons, coloured text and the error box; pale orange `#FFF4EB` for highlights; warm dark text on white. The icon is a white lightning bolt on an orange square, at 16/32/48/128 px in `icons/`, plus `assets/store-icon128.png` with the 16 px margin the Chrome Web Store recommends. The badge is white on deep orange for ON and deep orange on white for OFF. `version` is now 1.1. Supersedes the colours and icon in D-038; its layout stays.
 - **Why:** The user asked for a white and orange app with a white lightning bolt on orange as the logo. White text on the bright orange has a contrast of only 3.1:1, so anything with white text uses the deep orange (5.1:1).
-- **Consequences:** The demo video and poster in `assets/` still show the old look. The version bump lets the new ZIP replace a 1.0 already uploaded to the store. Bump `version` for every later upload too (Q-007).
+- **Consequences:** The demo video and poster in `assets/` were remade in D-045, which also extends the icon. The version bump lets the new ZIP replace a 1.0 already uploaded to the store. Bump `version` for every later upload too (Q-007).
+
+---
+
+## D-045 — Logo with an image database, store screenshots, video remade
+
+- **Date:** 2026-12-24
+- **Status:** Accepted
+- **Decision:** The icon is the white lightning bolt with a white image database (a cylinder with a picture on it) in front of its lower right corner, on the same orange. The sources are `assets/logo.svg`, and `assets/logo-small.svg` for 16 and 32 px, where the database is larger and the picture is one mountain (left out at 16 px). `assets/store/` holds five 1280×800 screenshots for the Chrome Web Store: save, popup, duplicate notice, report and training prompt. The demo video and poster use the new look, with the same scenes, timing and music. `version` is now 1.2. Extends the icon of D-044.
+- **Why:** The user asked for an image database on top of the lightning bolt in the same colours, screenshots for the store listing, and a matching video.
+- **Consequences:** Screenshots and video show the extension's real pages with sample data (245 images, `/Users/you/Downloads`) in a drawn browser and folder window, and CC0 / public-domain photos. Remake them when the UI changes.
 
 ---
 
