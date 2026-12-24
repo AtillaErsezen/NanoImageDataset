@@ -22,7 +22,7 @@ Entries: 30 / 30
 
 ---
 
-### 2026-12-24 · `—` · Changed
+### 2026-12-24 · `4f93c87` · Changed
 Chrome Web Store prep: the extension is now named NanoImageDataset, with a new description; the analysis page and README say that **Allow access to file URLs** is off for store installs. Added the privacy policy, `PRIVACY.md`. `manifest.json`, `popup.html`, `package.json`, `analyze.js`, README, `tests/e2e/analyze.spec.mjs`, `tests.md` (D-043).
 
 ### 2026-12-19 · `031b9a6` · Docs

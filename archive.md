@@ -53,7 +53,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #30 · 2026-12-24 · `—` · Changed
+### #30 · 2026-12-24 · `4f93c87` · Changed
 **Name, description and file-access help for the Chrome Web Store (D-043).**
 - `manifest.json`: name One-Click Image Downloader → NanoImageDataset; new description that mentions Google Images and class folders. Popup header and `package.json` description use the new name.
 - `analyze.js`, README: say that **Allow access to file URLs** is off for Chrome Web Store installs, and how to turn it on.
