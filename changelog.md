@@ -22,7 +22,7 @@ Entries: 30 / 30
 
 ---
 
-### 2026-12-24 · `—` · Removed
+### 2026-12-24 · `13f9c2b` · Removed
 The duplicate-notice store screenshot; the two after it are renumbered. The notice itself is unchanged. `assets/store/`, `Decisions.md` (D-045).
 
 ### 2026-12-24 · `a114a93` · Chore
