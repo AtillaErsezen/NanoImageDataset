@@ -59,7 +59,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #36 · 2026-12-24 · `—` · Changed
+### #36 · 2026-12-24 · `4ffc670` · Changed
 **Runs only on Google search pages, version 1.4 (D-047).**
 - `manifest.json`: content script matches `https://www.google.<tld>/search*` for Google's 187 domains instead of `<all_urls>`; `file:///*` added to `host_permissions` so Analyze Dataset can still read the class folders.
 - `tests/e2e/`: the fake search page is served over HTTPS as `www.google.com`; two new S30 tests (a country domain works, other sites are left alone). The second fails with the old `<all_urls>`.

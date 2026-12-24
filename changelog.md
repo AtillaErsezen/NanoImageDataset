@@ -22,7 +22,7 @@ Entries: 30 / 30
 
 ---
 
-### 2026-12-24 · `—` · Changed
+### 2026-12-24 · `4ffc670` · Changed
 The extension runs only on Google search pages, not on all sites; `file:///*` is declared so Analyze Dataset still works. Version 1.4. `manifest.json`, `content.js`, `tests/e2e/`, README, `PRIVACY.md`, `tests.md` (D-047).
 
 ### 2026-12-24 · `13f9c2b` · Removed
