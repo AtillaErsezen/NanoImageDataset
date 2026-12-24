@@ -22,7 +22,7 @@ Entries: 30 / 30
 
 ---
 
-### 2026-12-24 · `—` · Changed / Added
+### 2026-12-24 · `378c5e9` · Changed / Added
 New logo: an image database in front of the lightning bolt. Five Chrome Web Store screenshots, and the demo video remade in white and orange. Version 1.2. `assets/`, `icons/`, `manifest.json`, `tests.md` (D-045).
 
 ### 2026-12-24 · `c85cdde` · Changed

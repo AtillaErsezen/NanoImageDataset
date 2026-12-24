@@ -57,7 +57,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #32 · 2026-12-24 · `—` · Changed / Added
+### #32 · 2026-12-24 · `378c5e9` · Changed / Added
 **Logo with an image database, store screenshots, video remade, version 1.2 (D-045).**
 - `assets/logo.svg`, `assets/logo-small.svg`: new logo sources. `icons/` and `assets/store-icon128.png` are rendered from them.
 - `assets/store/`: five 1280×800 Chrome Web Store screenshots.
