@@ -22,6 +22,9 @@ Entries: 30 / 30
 
 ---
 
+### 2026-12-24 · `—` · Removed
+The duplicate-notice store screenshot; the two after it are renumbered. The notice itself is unchanged. `assets/store/`, `Decisions.md` (D-045).
+
 ### 2026-12-24 · `a114a93` · Chore
 `.gitignore` now ignores `*.zip`, the Chrome Web Store builds. `.gitignore`.
 
@@ -108,6 +111,3 @@ README: downloads are saved relative to Chrome's download folder; turn off "Ask 
 
 ### 2026-09-20 · `6fe6fe2` · Docs
 Added the MIT `LICENSE` and the `README.md` (features, install, usage, how it works, permissions) (D-016).
-
-### 2026-03-24 · `38eb0f6` · Added / Changed
-Files are now named with a zero-padded per-class counter (`name_001.jpg`) instead of a timestamp. Added the **Reset All Counters** button with a confirm prompt. Fallback folder renamed `Unsorted` → `unsorted`. `background.js`, `popup.html`, `popup.js` (D-012, D-013, D-011 superseded).

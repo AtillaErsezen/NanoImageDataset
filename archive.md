@@ -58,6 +58,9 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
+### #35 · 2026-12-24 · `—` · Removed
+**Duplicate-notice store screenshot removed.** `assets/store/3-duplicate.png` deleted; the report and training prompt screenshots are now `3-analyze.png` and `4-training-prompt.png`. The extension's duplicate notice is unchanged.
+
 ### #34 · 2026-12-24 · `a114a93` · Chore
 **Ignore store ZIPs.** `.gitignore` covers `*.zip`, the builds uploaded to the Chrome Web Store.
 
