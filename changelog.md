@@ -22,7 +22,7 @@ Entries: 30 / 30
 
 ---
 
-### 2026-12-24 · `—` · Changed
+### 2026-12-24 · `8e60993` · Changed
 Logo: the image database is now large and in the middle, with the lightning bolt at its lower right corner. Icons, store icon, screenshots and demo video updated. Version 1.3. `assets/`, `icons/`, `manifest.json`, `tests.md` (D-046).
 
 ### 2026-12-24 · `378c5e9` · Changed / Added

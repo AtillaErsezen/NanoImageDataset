@@ -58,7 +58,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #33 · 2026-12-24 · `—` · Changed
+### #33 · 2026-12-24 · `8e60993` · Changed
 **Logo: image database in the middle, bolt at its corner, version 1.3 (D-046).**
 - `assets/logo.svg`, `assets/logo-small.svg`, new `assets/logo-16.svg`; `icons/` and `assets/store-icon128.png` rendered from them.
 - `assets/store/`, `assets/demo.mp4`, `assets/demo.jpg`: rendered again with the new logo; otherwise unchanged.
