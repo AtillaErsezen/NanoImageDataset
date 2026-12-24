@@ -58,7 +58,7 @@ git status --short
 - [ ] `manifest.json` is valid JSON, its `name` matches the popup header, and its `description` has at most 132 characters
 - [ ] `test_analyze_dataset` passes: counts only real images (by content), identical files once; reports duplicates, broken files and images shared between classes; shares and imbalance; skips hidden and empty folders
 - [ ] `test_train_prompt` passes: the default prompt (latest model, classification, 70/15/15, Kaggle) holds the classes, counts, folder and problems; every option combination builds without `undefined` or `NaN`; weight names per model, size and task; labels only for detection and segmentation; a split without val says the test score is not independent; the suggestions section only when the toggle is on, last, train-split-only, with the task's augmentation and the dataset's small and imbalanced classes named
-- [ ] `npm test` passes (`8 passed`), covering:
+- [ ] `npm test` passes (`10 passed`), covering:
   - **S2:** clicking the switch label turns it on and saves it.
   - **S3, S4:** right-click saves into one lowercased folder per search, with the browser's file names.
   - **S18:**
@@ -69,6 +69,7 @@ git status --short
     - a new download appears as a new class.
   - **S28:** the prompt lists every class with its count and the folder; **Copy prompt** copies it.
   - **S29:** the suggestions section appears and goes away with the checkbox.
+  - **S30:** saving works on a Google country domain; on another site, right-click stays normal and nothing is saved.
 - [ ] `node_modules OK`: `npm ls` lists `@playwright/test` with no `missing`, `invalid` or `extraneous` packages (if not, run `npm ci`), no file under `node_modules/` is tracked by git, and `.gitignore` covers it
 - [ ] `git status` shows only the files you meant to change. No `.DS_Store`, downloaded test images or secrets.
 - [ ] No leftover `console.log` / `debugger` you didn't mean to ship: `grep -n "console.log\|debugger" *.js`
@@ -115,6 +116,7 @@ git status --short
 | S27 | Right-click one image twice, very fast. | One file, and the duplicate notice. |
 | S28 | **Analyze Dataset** with 2 or more classes. Change each option under **Train a YOLO model**, click **Copy prompt**, paste it somewhere, then reload the page. With no images yet, open the page again. | The section shows under the report. Defaults: Latest, Nano, Classification, Train 70 / val 15 / test 15, Kaggle notebook. The prompt changes with each option and lists every class with its count and the download folder. "Copied. Paste it into your coding agent." shows, and the pasted text equals the box. After the reload the options are still the chosen ones. With no images, the section is hidden. |
 | S29 | **Analyze Dataset** with 2 or more classes, one much smaller. Tick **Include improvement suggestions**, change **Task**, untick it, then tick it and reload the page. | Off by default. When ticked, the prompt ends with "## Suggestions to improve the dataset": augmentation for the chosen task (`mosaic` for detection), padding, noise copies, balance naming the small class, and a closing **Dataset suggestions** request. Unticked, the section is gone. After the reload it is still ticked. |
+| S30 | Turn the switch on. Right-click a result on Google Images, then right-click an image on another site (for example wikipedia.org). | The Google image is saved. On the other site the normal menu opens and nothing is saved. |
 
 Check results in `chrome://downloads` (the full path is shown under each file) or in the download folder.
 

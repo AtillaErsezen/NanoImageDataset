@@ -22,6 +22,9 @@ Entries: 30 / 30
 
 ---
 
+### 2026-12-24 · `—` · Changed
+The extension runs only on Google search pages, not on all sites; `file:///*` is declared so Analyze Dataset still works. Version 1.4. `manifest.json`, `content.js`, `tests/e2e/`, README, `PRIVACY.md`, `tests.md` (D-047).
+
 ### 2026-12-24 · `13f9c2b` · Removed
 The duplicate-notice store screenshot; the two after it are renumbered. The notice itself is unchanged. `assets/store/`, `Decisions.md` (D-045).
 
@@ -108,6 +111,3 @@ Added the demo video (`assets/demo.mp4`) and poster image (`assets/demo.jpg`), l
 
 ### 2026-09-20 · `db11e3b` · Docs
 README: downloads are saved relative to Chrome's download folder; turn off "Ask where to save each file" (D-003).
-
-### 2026-09-20 · `6fe6fe2` · Docs
-Added the MIT `LICENSE` and the `README.md` (features, install, usage, how it works, permissions) (D-016).

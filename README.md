@@ -92,7 +92,7 @@ The prompt includes your class names, the image count for each class and your do
 
 ## How it works
 
-- `content.js` listens for right-clicks on images on any page. When the extension is on, it stops the normal context menu and finds the URL of the image you clicked.
+- `content.js` runs only on Google search pages (`https://www.google.com/search` and Google's country domains) and listens for right-clicks on images there. On every other site, right-click works as usual. When the extension is on, it stops the normal context menu and finds the URL of the image you clicked.
 - It reads the Google search from the URL's `q` parameter, or from the search box if the URL has none, and sends it to the background script.
 - `background.js` looks in Chrome's download list for an earlier save of the same image address. For inline `data:` thumbnails, the address is the image itself. If it finds one, it sends back a duplicate notice. If not, it downloads the image with the `chrome.downloads` API and puts the browser's suggested name in the class folder. Your own folder and file name come first, then the search.
 - `popup.js` and `popup.html` are the settings: the on/off switch, the folder and file name fields with the "Saves to" preview, and the **Analyze Dataset** button.
@@ -120,6 +120,8 @@ npm test
 
 - `downloads`: saves images without a save dialog.
 - `storage`: keeps your settings.
+- Google search pages (`www.google.com/search` and Google's country domains): finds the image you right-click and reads your search. The extension does not run on other sites.
+- `file:///*`: lets **Analyze Dataset** read your class folders. It works only if you turn on **Allow access to file URLs**.
 
 ## License
 

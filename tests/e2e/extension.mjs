@@ -3,8 +3,9 @@
 
 import { chromium, expect } from '@playwright/test';
 import fs from 'node:fs';
-import http from 'node:http';
+import https from 'node:https';
 import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -61,8 +62,13 @@ const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&l
 
 // A page shaped like a Google Images results page: the query in the address and in a
 // search box named "q" (content.js reads both), and a grid of loaded <img> results.
-function startSearchSite() {
-    const server = http.createServer((req, res) => {
+// It is served over HTTPS because the extension only runs on https://www.google.<country>/search:
+// launchExtension() points those names at this server.
+function startSearchSite(dir) {
+    const key = path.join(dir, 'key.pem'), cert = path.join(dir, 'cert.pem');
+    execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=localhost',
+        '-keyout', key, '-out', cert], { stdio: 'ignore' });
+    const server = https.createServer({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) }, (req, res) => {
         const url = new URL(req.url, 'http://localhost');
         if (url.pathname === '/search') {
             const q = url.searchParams.get('q') || '';
@@ -105,13 +111,19 @@ export async function launchExtension() {
         download: { default_directory: downloadsDir, prompt_for_download: false, directory_upgrade: true },
     }));
 
+    const server = await startSearchSite(root);
+    const site = `127.0.0.1:${server.address().port}`;
+
     // Branded Google Chrome ignores --load-extension, so use Playwright's Chromium build.
     // Restarts reuse the same profile, so settings and the download list are kept.
     async function start() {
         const context = await chromium.launchPersistentContext(profileDir, {
             channel: 'chromium',
             headless: !process.env.HEADED,
-            args: [`--disable-extensions-except=${EXTENSION_DIR}`, `--load-extension=${EXTENSION_DIR}`],
+            args: [`--disable-extensions-except=${EXTENSION_DIR}`, `--load-extension=${EXTENSION_DIR}`,
+                // No request reaches the real sites: these names lead to the local test server
+                `--host-resolver-rules=MAP www.google.com:443 ${site}, MAP www.google.com.tr:443 ${site}, MAP www.example.com:443 ${site}`,
+                '--ignore-certificate-errors'],
         });
         const extensionId = new URL((await extensionWorker(context)).url()).host;
 
@@ -124,11 +136,10 @@ export async function launchExtension() {
         return { context, page, extensionId };
     }
 
-    const server = await startSearchSite();
     const env = {
         ...(await start()),
         downloadsDir,
-        siteUrl: `http://127.0.0.1:${server.address().port}`,
+        siteUrl: 'https://www.google.com',
         extUrl: (file) => `chrome-extension://${env.extensionId}/${file}`,
 
         // Quit and start Chromium again on the same profile.

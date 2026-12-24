@@ -16,7 +16,7 @@ All of this is processed in your browser, on your computer.
 | Files in your class folders | Only when you open or refresh **Analyze Dataset**, and only if you allow access to file URLs | To count images and find duplicates and broken files |
 | Your settings: on/off, class folder, file name and training options | When you change them | To remember your choices |
 
-The extension's script loads on every page you open, so that right-click saving can work there. While the extension is off, it does not read the search text or image addresses. It does not record the pages you visit.
+From version 1.4, the extension's script loads only on Google search pages (`www.google.com/search` and the same page on Google's country domains) and does not run on any other website. In version 1.3 and earlier, it loads on every page you open, so that right-click saving can work there. In every version, while the extension is off, it does not read the search text or image addresses. It does not record the pages you visit.
 
 ## What is stored, and where
 
@@ -37,8 +37,8 @@ The analysis page can build a text prompt with your class names, image counts, t
 
 - **`downloads`**: save images, find duplicates and find the images this extension saved.
 - **`storage`**: remember your settings.
-- **Access to websites**: detect the image you right-click and read the search text.
-- **Allow access to file URLs** (optional, your choice in Chrome): read your class folders for **Analyze Dataset**.
+- **Access to websites** (from version 1.4, only Google search pages): detect the image you right-click and read the search text.
+- **Access to files** (`file:///*`; works only if you turn on **Allow access to file URLs** in Chrome): read your class folders for **Analyze Dataset**.
 
 ## Limited use
 

@@ -15,19 +15,18 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-24 · Logo with the database in the middle (D-046):** new icons and version 1.3; `assets/` media replaced. No code changed.
+**2026-12-24 · Google search pages only (D-047):** the content script no longer runs on all sites; `file:///*` host permission for Analyze Dataset; version 1.4.
 
 | Test | Why |
 |---|---|
-| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; `manifest.json` changed |
-| §2 S10 | New icon |
-| [§4 Docs check](tests.md#4-docs-check) | Logs changed |
+| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; `npm test` covers S2, S3, S4, S18, S28, S29 and the new S30 |
+| §2 S30 | Saving on the real Google Images, normal right-click elsewhere |
+| [§4 Docs check](tests.md#4-docs-check) | README, `PRIVACY.md` and logs changed |
 
 Runs:
-- `npm test`: on this repo and on the contents of the 1.3 store ZIP. Delete `__pycache__/` first, or run Python with `-B`: Chrome reserves names that start with `_` in an extension's folder, and S18 then times out.
-- Intermittent: while testing 1.2 in this folder, 2 of 7 `npm test` runs timed out waiting for the extension after a Chromium restart (S18); the other 5 passed, as did the ZIP and 6 of 6 runs on a clean copy of the previous commit. Cause not found; run it again if it happens.
-- S10: checked in rendered images at every size, not by hand in Chrome's toolbar.
+- `npm test`: `10 passed` on this repo and on the contents of the 1.4 store ZIP. Delete `__pycache__/` first, or run Python with `-B`: Chrome reserves names that start with `_` in an extension's folder, and S18 then times out.
+- S30 by hand: passed on the real Google Images, other sites and Analyze Dataset (checked by the user).
 
 - [x] §1 Static checks
-- [x] §2 S10 (rendered images)
+- [x] §2 S30 by hand on the real Google Images
 - [x] §4 Docs check

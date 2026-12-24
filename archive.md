@@ -18,7 +18,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 | What | Chrome extension (Manifest V3) that downloads an image on right-click, sorted into a per-class folder named after the Google search query |
 | Stack | Vanilla JavaScript, no build step, no runtime dependencies; Python 3 standard library for the analysis script; dev only: Playwright end-to-end tests (`npm test`, from #25) |
 | Files | `manifest.json`, `background.js` (service worker), `content.js` (content script), `popup.html` / `popup.js` (settings), `analyze.html` / `analyze.js` (analysis page), `train_prompt.js` + `test_train_prompt.js` (training prompt), `analyze_dataset.py` + `test_analyze_dataset.py` (analysis script), `icons/` (extension icon), `assets/` (demo media) |
-| Permissions | `downloads`, `storage` |
+| Permissions | `downloads`, `storage`; host access to Google search pages and `file:///*` (all sites until #36) |
 | Storage keys (`chrome.storage.local`) | `isActive`, `folderName`, `fileName`, `trainOptions` (`counters` until #20) |
 | Output | `<Chrome downloads>/<folder>/<browser's name or custom name>`, ` (1)`… added by the browser for taken names (`<base>_<NNN>.<ext>` until #20) |
 | License | MIT |
@@ -28,6 +28,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.4 | 2026-12-24 | Runs only on Google search pages (#36). |
 | 1.3 | 2026-12-24 | Logo: database in the middle, bolt at its corner (#33). |
 | 1.2 | 2026-12-24 | Logo with an image database (#32). |
 | 1.1 | 2026-12-24 | White and orange theme, lightning bolt icon (#31). |
@@ -57,6 +58,12 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 ---
 
 ## History
+
+### #36 · 2026-12-24 · `—` · Changed
+**Runs only on Google search pages, version 1.4 (D-047).**
+- `manifest.json`: content script matches `https://www.google.<tld>/search*` for Google's 187 domains instead of `<all_urls>`; `file:///*` added to `host_permissions` so Analyze Dataset can still read the class folders.
+- `tests/e2e/`: the fake search page is served over HTTPS as `www.google.com`; two new S30 tests (a country domain works, other sites are left alone). The second fails with the old `<all_urls>`.
+- README, `PRIVACY.md`, `tests.md`: describe the narrower access.
 
 ### #35 · 2026-12-24 · `13f9c2b` · Removed
 **Duplicate-notice store screenshot removed.** `assets/store/3-duplicate.png` deleted; the report and training prompt screenshots are now `3-analyze.png` and `4-training-prompt.png`. The extension's duplicate notice is unchanged.

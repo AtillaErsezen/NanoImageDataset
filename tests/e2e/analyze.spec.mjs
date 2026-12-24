@@ -1,7 +1,7 @@
 // End-to-end test of Analyze Dataset with the real extension loaded in Chromium:
 // images are downloaded by right-clicking on a fake search page, then counted on
 // analyze.html, which reads the class folders from disk. Run with `npm test`
-// (or `npm run test:headed` to watch). Covers tests.md S2, S3, S4, S18, S28, S29.
+// (or `npm run test:headed` to watch). Covers tests.md S2, S3, S4, S18, S28, S29, S30.
 
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
@@ -166,4 +166,28 @@ test('S18: a new download shows up after Refresh as a new class', async () => {
         ['red_apple', 1, '9.1%'],
     ]);
     await expect(report.locator('#promptText')).toHaveValue(/red_apple \(1\)/);
+});
+
+// Right-click the first result on `url` and tell whether the page's own right-click was left alone.
+async function rightClickOn(url) {
+    const page = await env.context.newPage();
+    await page.goto(url);
+    // The extension stops the event before it gets here
+    await page.evaluate(() => addEventListener('contextmenu', (e) => { window.normalMenu = !e.defaultPrevented; }));
+    await page.locator('#img0').click({ button: 'right' });
+    await page.waitForTimeout(1000); // time for a download that should not happen
+    const normal = await page.evaluate(() => window.normalMenu === true);
+    await page.close();
+    return normal;
+}
+
+test('S30: works on a Google country domain', async () => {
+    expect(await rightClickOn('https://www.google.com.tr/search?q=lale&n=1')).toBe(false);
+    await expect.poll(() => filesIn(dl('lale'))).toEqual(['lale-0.png']);
+});
+
+test('S30: other sites keep their normal right-click and nothing is saved', async () => {
+    const before = filesIn(env.downloadsDir);
+    expect(await rightClickOn('https://www.example.com/search?q=walrus&n=1')).toBe(true);
+    expect(filesIn(env.downloadsDir)).toEqual(before);
 });

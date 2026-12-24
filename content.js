@@ -9,7 +9,7 @@ function getGoogleSearchQuery() {
     // 1. The URL's q is the search the visible results came from; the box may hold a new, unsubmitted search
     const fromUrl = new URLSearchParams(window.location.search).get('q');
     if (fromUrl && fromUrl.trim()) return fromUrl.trim();
-    // 2. Fallback: the search box (Google uses a textarea, most other sites an input)
+    // 2. Fallback: the search box (a textarea on Google)
     const searchInput = document.querySelector('[name="q"]');
     return searchInput && searchInput.value ? searchInput.value.trim() : '';
 }

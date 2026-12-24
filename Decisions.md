@@ -439,7 +439,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 - **Status:** Accepted
 - **Decision:** The extension's name in `manifest.json` and the popup is now **NanoImageDataset**, and the manifest description mentions Google Images and class folders. The analysis page and README say that **Allow access to file URLs** is off for Chrome Web Store installs and how to turn it on. The content script keeps `<all_urls>`. Amends D-040.
 - **Why:** The store takes the name and short description (at most 132 characters) from the manifest, and the name should match the repository. Unpacked extensions start with file access on, so the need to turn it on was easy to miss.
-- **Consequences:** The user chose to leave site access as it is, so installs show the broad site-access warning and the store review may take longer. Q-006 stays open.
+- **Consequences:** The user chose to leave site access as it is, so installs show the broad site-access warning and the store review may take longer. Q-006 stays open (answered later by D-047).
 
 ---
 
@@ -473,6 +473,16 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 
 ---
 
+## D-047 — Run only on Google search pages
+
+- **Date:** 2026-12-24
+- **Status:** Accepted
+- **Decision:** The content script runs on `https://www.google.<tld>/search*` for the 187 domains in Google's own list (`https://www.google.com/supported_domains`) instead of `<all_urls>`. `file:///*` is now a host permission. Version 1.4.
+- **Why:** The user asked for it. The install warning drops from "all your data on all websites" to "your data on www.google.com", the store review is less likely to question it, and right-click is never taken over on other sites. Match patterns can't use a wildcard for the country, so every domain is listed.
+- **Consequences:** Images can no longer be saved from other websites. Without `file:///*`, the analysis page can't read the class folders even with **Allow access to file URLs** on (tested), because `<all_urls>` used to cover it. The end-to-end tests serve their search page over HTTPS under Google's names through `--host-resolver-rules`, with a throwaway `openssl` certificate. A live check on Google Images could not be automated (Google showed its bot check), so S30 is also a manual test; the user ran it and it passed. Version 1.3 was already in store review, so `PRIVACY.md` describes both versions.
+
+---
+
 ## Open questions
 
 Known gaps found while writing this file. Each needs a decision; when one is made, add a D-entry and link it here.
@@ -484,5 +494,5 @@ Known gaps found while writing this file. Each needs a decision; when one is mad
 | Q-003 | ~~Make counter increments safe under rapid clicks?~~ Answered by D-023. | Two right-clicks before `storage.set` finishes read the same count. Chrome then uniquifies (`_004 (1).jpg`) instead of producing `_005`. |
 | Q-004 | ~~Sanitize every name fully?~~ Answered by D-026. | Strip or replace `/ \ : * ? " < > |` in the query and manual fields. A query with `/` currently creates nested folders; other characters make the download fail. |
 | Q-005 | ~~Better extension detection?~~ Answered by D-027. | Use the response MIME type or the `data:` header, and only accept known image extensions. |
-| Q-006 | Limit the content script to Google Images? | Trade-off: works anywhere vs. hijacking right-click on every site while on. |
+| Q-006 | ~~Limit the content script to Google Images?~~ Answered by D-047. | Trade-off: works anywhere vs. hijacking right-click on every site while on. |
 | Q-007 | Version bumps? | `manifest.json` has been `1.0` since the first commit. |
