@@ -28,6 +28,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 | Version | Date | Notes |
 |---|---|---|
+| 1.3 | 2026-12-24 | Logo: database in the middle, bolt at its corner (#33). |
 | 1.2 | 2026-12-24 | Logo with an image database (#32). |
 | 1.1 | 2026-12-24 | White and orange theme, lightning bolt icon (#31). |
 | 1.0 | 2026-03-21 | Set in the first commit; not bumped until 1.1 (see Decisions Q-007). |
@@ -51,11 +52,17 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 | New demo video | 2026-12-19 | 1 |
 | Chrome Web Store prep | 2026-12-24 | 1 |
 | White and orange theme | 2026-12-24 | 1 |
-| New logo, store screenshots, video | 2026-12-24 | 1 |
+| New logo, store screenshots, video | 2026-12-24 | 2 |
 
 ---
 
 ## History
+
+### #33 · 2026-12-24 · `—` · Changed
+**Logo: image database in the middle, bolt at its corner, version 1.3 (D-046).**
+- `assets/logo.svg`, `assets/logo-small.svg`, new `assets/logo-16.svg`; `icons/` and `assets/store-icon128.png` rendered from them.
+- `assets/store/`, `assets/demo.mp4`, `assets/demo.jpg`: rendered again with the new logo; otherwise unchanged.
+- `manifest.json`: version 1.2 → 1.3. `tests.md`: S10 describes the new icon.
 
 ### #32 · 2026-12-24 · `378c5e9` · Changed / Added
 **Logo with an image database, store screenshots, video remade, version 1.2 (D-045).**

@@ -95,7 +95,7 @@ git status --short
 | S7 | Popup: **File name** `kitty`. Right-click two different images. | `pets/kitty.<ext>`, then `pets/kitty (1).<ext>`; `<ext>` is the real file type. |
 | S8 | Clear both fields. Open a page with no `q` (e.g. `https://en.wikipedia.org/wiki/Cat`). Right-click an image. | Saved in `unsorted/`. |
 | S9 | Popup, with both fields blank, then with `pets` / `kitty`. | The "Saves to" line shows `Downloads/search words/image's own name`, then `Downloads/pets/kitty`, updating as you type. |
-| S10 | Look at the toolbar, `chrome://extensions` and the popup header. | The icon (white lightning bolt with an image database in front, on an orange square) shows in all three; it is sharp, not blurry. |
+| S10 | Look at the toolbar, `chrome://extensions` and the popup header. | The icon (white image database with a lightning bolt at its lower right, on an orange square) shows in all three; it is sharp, not blurry. |
 | S11 | Close and reopen the popup. | The checkbox and both fields show the saved values. |
 | S12 | Enabled. Right-click on text or a link (not an image), including text right next to images. | Normal context menu shows. Nothing downloads. |
 | S13 | Popup: type `pets` in **Class folder**, close the popup, reopen it. | `pets` is still there. Clear it again. |

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- For 16 px: no picture, and a larger bolt so both shapes survive -->
+  <rect width="16" height="16" rx="3.500" fill="#F26A00"/>
+  <path d="M2 3.500V11c0 1.300 2 2 4.500 2s4.500-.7 4.500-2V3.500C11 2.200 9 1.500 6.500 1.500S2 2.200 2 3.500z" fill="#fff"/>
+  <path d="M1.500 4.200c.3 1.400 2.300 2.200 5 2.200s4.700-.8 5-2.200" fill="none" stroke="#F26A00" stroke-width="1"/>
+  <path d="M12 5.500 7 11h2.800L9 15.500 15 9.300h-3.200z" fill="#fff" stroke="#F26A00" stroke-width="2.200" stroke-linejoin="round"/>
+  <path d="M12 5.500 7 11h2.800L9 15.500 15 9.300h-3.200z" fill="#fff"/>
+</svg>

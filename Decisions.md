@@ -457,9 +457,19 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 
 - **Date:** 2026-12-24
 - **Status:** Accepted
-- **Decision:** The icon is the white lightning bolt with a white image database (a cylinder with a picture on it) in front of its lower right corner, on the same orange. The sources are `assets/logo.svg`, and `assets/logo-small.svg` for 16 and 32 px, where the database is larger and the picture is one mountain (left out at 16 px). `assets/store/` holds five 1280×800 screenshots for the Chrome Web Store: save, popup, duplicate notice, report and training prompt. The demo video and poster use the new look, with the same scenes, timing and music. `version` is now 1.2. Extends the icon of D-044.
+- **Decision:** (Icon layout superseded by D-046.) The icon is the white lightning bolt with a white image database (a cylinder with a picture on it) in front of its lower right corner, on the same orange. The sources are `assets/logo.svg`, and `assets/logo-small.svg` for 16 and 32 px, where the database is larger and the picture is one mountain (left out at 16 px). `assets/store/` holds five 1280×800 screenshots for the Chrome Web Store: save, popup, duplicate notice, report and training prompt. The demo video and poster use the new look, with the same scenes, timing and music. `version` is now 1.2. Extends the icon of D-044.
 - **Why:** The user asked for an image database on top of the lightning bolt in the same colours, screenshots for the store listing, and a matching video.
 - **Consequences:** Screenshots and video show the extension's real pages with sample data (245 images, `/Users/you/Downloads`) in a drawn browser and folder window, and CC0 / public-domain photos. Remake them when the UI changes.
+
+---
+
+## D-046 — Logo: image database in the middle, bolt at its corner
+
+- **Date:** 2026-12-24
+- **Status:** Accepted
+- **Decision:** The image database is now the main shape, large and in the middle, and the lightning bolt sits in front of its lower right corner. Same white and orange. Sources: `assets/logo.svg`; `assets/logo-small.svg` for 32 px; `assets/logo-16.svg` for 16 px, with no picture and a larger bolt. Icons, store icon, screenshots and demo video are rendered again; `version` is now 1.3. Supersedes the icon layout of D-045.
+- **Why:** The user compared both layouts side by side and chose this one. It shows what the extension makes, where a bolt alone could be any app.
+- **Consequences:** At 16 px the picture is gone, so the toolbar icon reads as "database and bolt".
 
 ---
 

@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "NanoImageDataset",
-    "version": "1.2",
+    "version": "1.3",
     "description": "Right-click images in Google Images to save them into class folders named after your search, ready to train an image classifier.",
     "icons": {
         "16": "icons/icon16.png",

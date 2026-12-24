@@ -22,6 +22,9 @@ Entries: 30 / 30
 
 ---
 
+### 2026-12-24 · `—` · Changed
+Logo: the image database is now large and in the middle, with the lightning bolt at its lower right corner. Icons, store icon, screenshots and demo video updated. Version 1.3. `assets/`, `icons/`, `manifest.json`, `tests.md` (D-046).
+
 ### 2026-12-24 · `378c5e9` · Changed / Added
 New logo: an image database in front of the lightning bolt. Five Chrome Web Store screenshots, and the demo video remade in white and orange. Version 1.2. `assets/`, `icons/`, `manifest.json`, `tests.md` (D-045).
 
@@ -108,6 +111,3 @@ Files are now named with a zero-padded per-class counter (`name_001.jpg`) instea
 
 ### 2026-03-24 · `c57d2fe` · Added
 **Custom Filename** setting. Files named `<base>_<unix timestamp><ext>`; the extension is detected from the URL, defaulting to `.jpg`. `background.js`, `popup.html`, `popup.js` (D-010, D-011, D-014).
-
-### 2026-03-24 · `03cc821` · Added / Removed
-Auto subfolder from the Google search query, lowercased with spaces → `_`. Removed the `QuickSaves` default folder, the install-time defaults/badge, and CSS `background-image` detection. `background.js`, `content.js`, `popup.html` (D-006, D-007, D-008, D-009).
