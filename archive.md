@@ -55,7 +55,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #31 · 2026-12-24 · `—` · Changed
+### #31 · 2026-12-24 · `c85cdde` · Changed
 **White and orange theme, lightning bolt icon, version 1.1 (D-044).**
 - `popup.html`, `popup.js`, `analyze.html`, `content.js` (duplicate notice), `background.js` (badge, now with its own text colour): green, amber and slate replaced by orange, white and warm neutrals.
 - `icons/`: white lightning bolt on orange. New `assets/store-icon128.png`, the same icon with a 16 px margin for the store listing.
