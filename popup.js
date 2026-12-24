@@ -40,11 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
         isActive: activeCheckbox.checked
     });
     activeCheckbox.addEventListener('change', () => save().then(() => activeCheckbox.checked
-        ? flash('Downloader ON · saved', '#0E6B58')
-        : flash('Downloader OFF · saved', '#5B6573')));
+        ? flash('Downloader ON · saved', '#C24400')
+        : flash('Downloader OFF · saved', '#6B5E55')));
     for (const input of [activeCheckbox, folderInput, fileInput]) input.addEventListener('input', showState);
-    folderInput.addEventListener('input', () => save().then(() => flash('Saved', '#0E6B58')));
-    fileInput.addEventListener('input', () => save().then(() => flash('Saved', '#0E6B58')));
+    folderInput.addEventListener('input', () => save().then(() => flash('Saved', '#C24400')));
+    fileInput.addEventListener('input', () => save().then(() => flash('Saved', '#C24400')));
 
     // The report gets a full tab: it doesn't fit the popup
     document.getElementById('analyzeBtn').addEventListener('click', () => chrome.tabs.create({ url: 'analyze.html' }));

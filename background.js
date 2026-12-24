@@ -1,6 +1,7 @@
 function updateBadge(on) {
     chrome.action.setBadgeText({ text: on ? 'ON' : 'OFF' });
-    chrome.action.setBadgeBackgroundColor({ color: on ? '#0E6B58' : '#5B6573' });
+    chrome.action.setBadgeBackgroundColor({ color: on ? '#C24400' : '#FFFFFF' });
+    chrome.action.setBadgeTextColor({ color: on ? '#FFFFFF' : '#C24400' });
 }
 const restoreBadge = () => chrome.storage.local.get('isActive', (res) => updateBadge(!!res.isActive));
 // Off on first install. Only when no choice is stored yet: Chrome reports "install" again for

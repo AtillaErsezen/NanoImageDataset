@@ -5,12 +5,12 @@
     <meta charset="utf-8">
     <style>
         :root {
-            --ink: #1D2733;
-            --muted: #5B6573;
-            --line: #D9DEE3;
-            --paper: #F6F8F9;
-            --pine: #0E6B58;
-            --pine-dark: #0A5345;
+            --ink: #2B211B;
+            --muted: #6B5E55;
+            --line: #F3DFD0;
+            --paper: #FFFFFF;
+            --orange: #F26A00;
+            --orange-deep: #C24400;
         }
 
         * {
@@ -56,8 +56,8 @@
         }
 
         .switch-row:has(:checked) {
-            border-color: var(--pine);
-            background: #EAF5F1;
+            border-color: var(--orange);
+            background: #FFF4EB;
         }
 
         #isActive {
@@ -68,7 +68,7 @@
             height: 26px;
             margin: 0;
             border-radius: 13px;
-            background: #B7C0C8;
+            background: #CFC4BB;
             cursor: pointer;
             transition: background .15s;
         }
@@ -82,12 +82,12 @@
             height: 20px;
             border-radius: 50%;
             background: #fff;
-            box-shadow: 0 1px 2px rgba(29, 39, 51, .3);
+            box-shadow: 0 1px 2px rgba(43, 33, 27, .3);
             transition: transform .15s;
         }
 
         #isActive:checked {
-            background: var(--pine);
+            background: var(--orange);
         }
 
         #isActive:checked::after {
@@ -137,13 +137,13 @@
         }
 
         input[type="text"]::placeholder {
-            color: #8A939D;
+            color: #7A6B5F;
         }
 
         .path {
             margin: 14px 0 0;
             padding: 8px 10px;
-            border-left: 3px solid var(--pine);
+            border-left: 3px solid var(--orange);
             background: #fff;
             color: var(--muted);
             font-size: 12px;
@@ -174,7 +174,7 @@
             padding: 9px;
             border: none;
             border-radius: 6px;
-            background: var(--pine);
+            background: var(--orange-deep);
             color: #fff;
             font: inherit;
             font-weight: 600;
@@ -182,11 +182,11 @@
         }
 
         #analyzeBtn:hover {
-            background: var(--pine-dark);
+            background: #9A3500;
         }
 
         :focus-visible {
-            outline: 2px solid var(--pine);
+            outline: 2px solid var(--orange-deep);
             outline-offset: 2px;
         }
 

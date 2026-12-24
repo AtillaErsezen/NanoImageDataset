@@ -54,16 +54,16 @@ function warnDuplicate(path, sameClass, saveAnyway) {
     root.innerHTML = `<style>
         .box { position: fixed; right: 20px; bottom: 20px; z-index: 2147483647; width: min(380px, calc(100vw - 40px));
             display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center;
-            padding: 12px 12px 12px 16px; border-radius: 10px; border-left: 5px solid #C77A00;
-            background: #FFF5DE; color: #1D2733; box-shadow: 0 6px 24px rgba(29,39,51,.22);
+            padding: 12px 12px 12px 16px; border-radius: 10px; border-left: 5px solid #F26A00;
+            background: #FFFFFF; color: #2B211B; box-shadow: 0 6px 24px rgba(43,33,27,.26);
             font: 13px/1.45 system-ui, "Segoe UI", sans-serif; animation: in .18s ease-out; }
         @keyframes in { from { transform: translateY(8px); opacity: 0; } }
         @media (prefers-reduced-motion: reduce) { .box { animation: none; } }
         button { font: inherit; cursor: pointer; border-radius: 6px; white-space: nowrap; }
-        .save { border: 1px solid #C77A00; background: #fff; color: #7A4A00; font-weight: 600; padding: 5px 10px; }
-        .save:hover { background: #FFE9BD; }
-        .close { border: none; background: none; color: #5B6573; font-size: 18px; line-height: 1; padding: 4px 6px; }
-        button:focus-visible { outline: 2px solid #0E6B58; outline-offset: 2px; }
+        .save { border: 1px solid #F26A00; background: #fff; color: #C24400; font-weight: 600; padding: 5px 10px; }
+        .save:hover { background: #FFF4EB; }
+        .close { border: none; background: none; color: #6B5E55; font-size: 18px; line-height: 1; padding: 4px 6px; }
+        button:focus-visible { outline: 2px solid #C24400; outline-offset: 2px; }
     </style>
     <div class="box" role="alert"><span></span><button class="save" type="button">Save anyway</button><button class="close" type="button" aria-label="Dismiss">\u00d7</button></div>`;
     root.querySelector('span').textContent = sameClass

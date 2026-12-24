@@ -28,7 +28,8 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 | Version | Date | Notes |
 |---|---|---|
-| 1.0 | 2026-03-21 | Set in the first commit; not bumped since (see Decisions Q-007). |
+| 1.1 | 2026-12-24 | White and orange theme, lightning bolt icon (#31). |
+| 1.0 | 2026-03-21 | Set in the first commit; not bumped until 1.1 (see Decisions Q-007). |
 
 ## Timeline
 
@@ -48,10 +49,19 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 | End-to-end tests | 2026-12-19 | 1 |
 | New demo video | 2026-12-19 | 1 |
 | Chrome Web Store prep | 2026-12-24 | 1 |
+| White and orange theme | 2026-12-24 | 1 |
 
 ---
 
 ## History
+
+### #31 · 2026-12-24 · `—` · Changed
+**White and orange theme, lightning bolt icon, version 1.1 (D-044).**
+- `popup.html`, `popup.js`, `analyze.html`, `content.js` (duplicate notice), `background.js` (badge, now with its own text colour): green, amber and slate replaced by orange, white and warm neutrals.
+- `icons/`: white lightning bolt on orange. New `assets/store-icon128.png`, the same icon with a 16 px margin for the store listing.
+- `manifest.json`: version 1.0 → 1.1.
+- `tests.md`: S10 and S25 describe the new look.
+- Not changed: layout, wording and behaviour; the demo video still shows the old look.
 
 ### #30 · 2026-12-24 · `4f93c87` · Changed
 **Name, description and file-access help for the Chrome Web Store (D-043).**

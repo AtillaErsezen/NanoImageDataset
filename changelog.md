@@ -22,6 +22,9 @@ Entries: 30 / 30
 
 ---
 
+### 2026-12-24 · `—` · Changed
+White and orange theme, a white lightning bolt on orange as the icon, and version 1.1. `popup.html`, `popup.js`, `analyze.html`, `content.js`, `background.js`, `manifest.json`, `icons/`, `assets/store-icon128.png`, `tests.md` (D-044).
+
 ### 2026-12-24 · `4f93c87` · Changed
 Chrome Web Store prep: the extension is now named NanoImageDataset, with a new description; the analysis page and README say that **Allow access to file URLs** is off for store installs. Added the privacy policy, `PRIVACY.md`. `manifest.json`, `popup.html`, `package.json`, `analyze.js`, README, `tests/e2e/analyze.spec.mjs`, `tests.md` (D-043).
 
@@ -108,6 +111,3 @@ Auto subfolder from the Google search query, lowercased with spaces → `_`. Rem
 
 ### 2026-03-24 · `cb1e375` · Added / Changed
 Settings popup with a custom **Download Subfolder** field; the icon now opens the popup instead of toggling. Default folder `QuickSaves`. `background.js`, `manifest.json`, `popup.html`, `popup.js` (D-005).
-
-### 2026-03-21 · `427279e` · Added
-First version: MV3 extension that downloads an image on right-click with no Save As dialog. Toggle by clicking the toolbar icon (ON/OFF badge), off by default. `manifest.json`, `background.js`, `content.js` (D-001 to D-004, D-015).

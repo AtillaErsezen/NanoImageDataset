@@ -6,14 +6,13 @@
     <title>Analyze Dataset</title>
     <style>
         :root {
-            --ink: #1D2733;
-            --muted: #5B6573;
-            --line: #D9DEE3;
-            --paper: #F6F8F9;
-            --pine: #0E6B58;
-            --pine-dark: #0A5345;
-            --amber: #C77A00;
-            --amber-bg: #FFF5DE;
+            --ink: #2B211B;
+            --muted: #6B5E55;
+            --line: #F3DFD0;
+            --paper: #FFFFFF;
+            --orange: #F26A00;
+            --orange-deep: #C24400;
+            --orange-pale: #FFF4EB;
         }
 
         body {
@@ -53,7 +52,7 @@
             padding: 8px 18px;
             border: none;
             border-radius: 6px;
-            background: var(--pine);
+            background: var(--orange-deep);
             color: #fff;
             font: inherit;
             font-size: 14px;
@@ -62,11 +61,11 @@
         }
 
         button:hover {
-            background: var(--pine-dark);
+            background: #9A3500;
         }
 
         :focus-visible {
-            outline: 2px solid var(--pine);
+            outline: 2px solid var(--orange-deep);
             outline-offset: 2px;
         }
 
@@ -100,13 +99,13 @@
             font-size: 12.5px;
             font-weight: 600;
             color: var(--muted);
-            background: #EEF1F3;
+            background: #FFF4EB;
             padding: 8px 12px;
         }
 
         td {
             padding: 8px 12px;
-            border-top: 1px solid #EDF0F2;
+            border-top: 1px solid #F9ECE1;
         }
 
         td:first-child {
@@ -126,7 +125,7 @@
 
         .bar {
             height: 10px;
-            background: var(--pine);
+            background: var(--orange);
             border-radius: 5px;
             min-width: 3px;
         }
@@ -144,9 +143,9 @@
         #shared {
             margin: 12px 0 0;
             padding: 10px 14px;
-            border-left: 4px solid var(--amber);
+            border-left: 4px solid var(--orange);
             border-radius: 6px;
-            background: var(--amber-bg);
+            background: var(--orange-pale);
             font-size: 13.5px;
             overflow-wrap: anywhere;
         }
@@ -154,10 +153,10 @@
         #error {
             margin: 24px 0 0;
             padding: 12px 14px;
-            border-left: 4px solid #B3261E;
+            border-left: 4px solid var(--orange);
             border-radius: 6px;
-            background: #FCEAEA;
-            color: #7A1610;
+            background: var(--orange-deep);
+            color: #fff;
             font-weight: 600;
         }
 
@@ -217,7 +216,7 @@
             width: 16px;
             height: 16px;
             margin: 0;
-            accent-color: var(--pine);
+            accent-color: var(--orange);
         }
 
         .toggle label {
@@ -253,7 +252,7 @@
         }
 
         #copyStatus {
-            color: var(--pine);
+            color: var(--orange-deep);
             font-size: 13px;
             font-weight: 600;
         }

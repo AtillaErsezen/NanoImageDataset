@@ -15,16 +15,18 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-24 · Chrome Web Store prep (D-043):** the extension is named NanoImageDataset, with a new description; the analysis page and README say that file access is off for store installs; `PRIVACY.md` added.
+**2026-12-24 · White and orange theme (D-044):** new colours in the popup, analysis page, duplicate notice and badge; lightning bolt icon; version 1.1. No behaviour changed.
 
 | Test | Why |
 |---|---|
-| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; `npm test` S18 checks the new file-access message |
-| [§4 Docs check](tests.md#4-docs-check) | README, `PRIVACY.md` and logs changed |
+| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; `npm test` covers the popup, saving and the analysis page |
+| §2 S10, S25 | Icon and duplicate notice look |
+| [§4 Docs check](tests.md#4-docs-check) | Logs changed |
 
 Runs:
-- `npm test`: `8 passed` here and on the contents of the store ZIP. It times out at S18 if `__pycache__/` exists (left by `test_analyze_dataset`): Chrome reserves names that start with `_` in an extension's folder. Delete `__pycache__/` first, or run Python with `-B`.
-- §2 smoke test in Chrome: not run by hand.
+- `npm test`: on this repo and on the contents of the 1.1 store ZIP. Delete `__pycache__/` first, or run Python with `-B`: Chrome reserves names that start with `_` in an extension's folder, and S18 then times out.
+- S10, S25: checked in Chromium screenshots of the popup, report, notice and icons, not by hand in Chrome's toolbar.
 
 - [x] §1 Static checks
+- [x] §2 S10, S25 (screenshots)
 - [x] §4 Docs check

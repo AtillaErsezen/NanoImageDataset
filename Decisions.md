@@ -371,7 +371,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 
 - **Date:** 2026-12-11
 - **Status:** Accepted
-- **Decision:** One look across the extension: pine green `#0E6B58` for on and the main action, amber `#C77A00` on `#FFF5DE` for duplicates and dataset problems, slate `#1D2733` text on `#F6F8F9`. The icon is a 2×2 image grid with one amber tile (the image being picked), at 16/32/48/128 px in `icons/`. The popup has a large on/off switch (still a checkbox, `role="switch"`) with a line saying what right-click does now, fields **Class folder** and **File name**, and a "Saves to Downloads/…" preview. The report page uses the same colours, with amber notes for duplicates, broken files and shared images. The badge uses the same green and slate.
+- **Decision:** (Colours and icon superseded by D-044.) One look across the extension: pine green `#0E6B58` for on and the main action, amber `#C77A00` on `#FFF5DE` for duplicates and dataset problems, slate `#1D2733` text on `#F6F8F9`. The icon is a 2×2 image grid with one amber tile (the image being picked), at 16/32/48/128 px in `icons/`. The popup has a large on/off switch (still a checkbox, `role="switch"`) with a line saying what right-click does now, fields **Class folder** and **File name**, and a "Saves to Downloads/…" preview. The report page uses the same colours, with amber notes for duplicates, broken files and shared images. The badge uses the same green and slate.
 - **Why:** The user asked: "update the icon and the UI, make it nice." The preview answers "where will this go?" without opening the download folder.
 - **Consequences:** Status messages, report wording (shared with `analyze_dataset.py`) and element IDs are unchanged, so tests and the script still match.
 
@@ -440,6 +440,16 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 - **Decision:** The extension's name in `manifest.json` and the popup is now **NanoImageDataset**, and the manifest description mentions Google Images and class folders. The analysis page and README say that **Allow access to file URLs** is off for Chrome Web Store installs and how to turn it on. The content script keeps `<all_urls>`. Amends D-040.
 - **Why:** The store takes the name and short description (at most 132 characters) from the manifest, and the name should match the repository. Unpacked extensions start with file access on, so the need to turn it on was easy to miss.
 - **Consequences:** The user chose to leave site access as it is, so installs show the broad site-access warning and the store review may take longer. Q-006 stays open.
+
+---
+
+## D-044 — White and orange theme, lightning bolt icon
+
+- **Date:** 2026-12-24
+- **Status:** Accepted
+- **Decision:** The whole extension is white and orange: bright orange `#F26A00` for the icon, switch, bars and accents; deep orange `#C24400` for buttons, coloured text and the error box; pale orange `#FFF4EB` for highlights; warm dark text on white. The icon is a white lightning bolt on an orange square, at 16/32/48/128 px in `icons/`, plus `assets/store-icon128.png` with the 16 px margin the Chrome Web Store recommends. The badge is white on deep orange for ON and deep orange on white for OFF. `version` is now 1.1. Supersedes the colours and icon in D-038; its layout stays.
+- **Why:** The user asked for a white and orange app with a white lightning bolt on orange as the logo. White text on the bright orange has a contrast of only 3.1:1, so anything with white text uses the deep orange (5.1:1).
+- **Consequences:** The demo video and poster in `assets/` still show the old look. The version bump lets the new ZIP replace a 1.0 already uploaded to the store. Bump `version` for every later upload too (Q-007).
 
 ---
 

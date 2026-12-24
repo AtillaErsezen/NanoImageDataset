@@ -87,7 +87,7 @@ git status --short
 | # | Steps | Expected |
 |---|---|---|
 | S1 | Popup: switch **Download on right-click** off, close the popup. On Google Images, right-click an image. | Normal context menu shows. Nothing downloads. Badge `OFF` (grey). |
-| S2 | Popup: click the words **Download on right-click** (not the switch). | Switch turns on. "Downloader ON · saved" shows; the line under it says "On: right-click an image to save it". Badge `ON` (green) straight away. |
+| S2 | Popup: click the words **Download on right-click** (not the switch). | Switch turns on. "Downloader ON · saved" shows; the line under it says "On: right-click an image to save it". Badge `ON` (orange) straight away. |
 | S3 | Search `Golden Retriever` on Google Images. Right-click 3 different results, one at a time. | No menu, no dialog. Three files in `golden_retriever/`, each with the name the browser gives it (for Google thumbnails usually `images.jpeg`, `images (1).jpeg`, …). |
 | S4 | Search `cat`. Right-click 1 result. | The file is in `cat/`. Each class has its own folder. |
 | S5 | Save two different images that get the same name from the browser into one class. | The second gets ` (1)` added by the browser; nothing is overwritten. |
@@ -95,7 +95,7 @@ git status --short
 | S7 | Popup: **File name** `kitty`. Right-click two different images. | `pets/kitty.<ext>`, then `pets/kitty (1).<ext>`; `<ext>` is the real file type. |
 | S8 | Clear both fields. Open a page with no `q` (e.g. `https://en.wikipedia.org/wiki/Cat`). Right-click an image. | Saved in `unsorted/`. |
 | S9 | Popup, with both fields blank, then with `pets` / `kitty`. | The "Saves to" line shows `Downloads/search words/image's own name`, then `Downloads/pets/kitty`, updating as you type. |
-| S10 | Look at the toolbar, `chrome://extensions` and the popup header. | The new icon (green square with four tiles, one amber) shows in all three; it is sharp, not blurry. |
+| S10 | Look at the toolbar, `chrome://extensions` and the popup header. | The icon (white lightning bolt on an orange square) shows in all three; it is sharp, not blurry. |
 | S11 | Close and reopen the popup. | The checkbox and both fields show the saved values. |
 | S12 | Enabled. Right-click on text or a link (not an image), including text right next to images. | Normal context menu shows. Nothing downloads. |
 | S13 | Popup: type `pets` in **Class folder**, close the popup, reopen it. | `pets` is still there. Clear it again. |
@@ -110,7 +110,7 @@ git status --short
 | S22 | Right-click an image whose server answers with an error page instead of the image (some sites block direct downloads; open the full-size preview first). | No `.html` file is left in the class folder. |
 | S23 | Remove the extension in `chrome://extensions`, then **Load unpacked** it again (a first install). Open the popup; right-click an image on a refreshed page. | Box unticked, badge `OFF`, normal context menu. Turn it on, restart Chrome: still on, badge `ON`. |
 | S24 | Open the popup. | Under the switch: "Right-click not downloading? Refresh the page. …" |
-| S25 | Search `parrot`. Right-click a result, then right-click the same result again. Then click **Save anyway** in the notice. | The second right-click saves nothing; an amber notice at the bottom right says "Duplicate: already saved as parrot/<file>. Not downloaded again." with **Save anyway** and ×. **Save anyway** saves it (` (1)` added) and closes the notice. The notice also closes by itself after 8 s. |
+| S25 | Search `parrot`. Right-click a result, then right-click the same result again. Then click **Save anyway** in the notice. | The second right-click saves nothing; a white-and-orange notice at the bottom right says "Duplicate: already saved as parrot/<file>. Not downloaded again." with **Save anyway** and ×. **Save anyway** saves it (` (1)` added) and closes the notice. The notice also closes by itself after 8 s. |
 | S26 | Right-click an image you already saved under another class (same image, different search). | Nothing saved. The notice says "Duplicate: already saved in another class as <class>/<file>. Not downloaded." |
 | S27 | Right-click one image twice, very fast. | One file, and the duplicate notice. |
 | S28 | **Analyze Dataset** with 2 or more classes. Change each option under **Train a YOLO model**, click **Copy prompt**, paste it somewhere, then reload the page. With no images yet, open the page again. | The section shows under the report. Defaults: Latest, Nano, Classification, Train 70 / val 15 / test 15, Kaggle notebook. The prompt changes with each option and lists every class with its count and the download folder. "Copied. Paste it into your coding agent." shows, and the pasted text equals the box. After the reload the options are still the chosen ones. With no images, the section is hidden. |
