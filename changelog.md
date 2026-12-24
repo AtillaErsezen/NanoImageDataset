@@ -18,9 +18,12 @@ Short summary. Files touched. Related decision (D-xxx), if any.
 
 Types: **Added** · **Changed** · **Fixed** · **Removed** · **Docs** · **Chore**
 
-Entries: 29 / 30
+Entries: 30 / 30
 
 ---
+
+### 2026-12-24 · `—` · Changed
+Chrome Web Store prep: the extension is now named NanoImageDataset, with a new description; the analysis page and README say that **Allow access to file URLs** is off for store installs. Added the privacy policy, `PRIVACY.md`. `manifest.json`, `popup.html`, `package.json`, `analyze.js`, README, `tests/e2e/analyze.spec.mjs`, `tests.md` (D-043).
 
 ### 2026-12-19 · `031b9a6` · Docs
 `tests.md` §1 adds a `node_modules/` check: `npm ls` shows the test dependencies installed and matching the lock file, nothing under `node_modules/` is tracked by git, and `.gitignore` covers it. `tests.md`, `related tests.md`.

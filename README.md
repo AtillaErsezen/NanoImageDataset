@@ -50,7 +50,7 @@ Click **Analyze Dataset** in the popup. A new tab opens and counts your dataset.
 
 For each class you get the image count and its share, with a bar, plus the min, max, mean and imbalance ratio. A file counts as an image only if its content is an image, and identical files count once. The page also lists duplicates, broken downloads (files with an image name that are not images) and images that are in more than one class. Click **Refresh** after you download more. The counting happens in your browser and nothing is uploaded.
 
-To read the folder, the extension needs **Allow access to file URLs**. Chrome turns this on for extensions loaded with **Load unpacked**. If the page says it cannot read the folder, turn it on in `chrome://extensions` → **Details**. The page ignores other folders in your download folder. If a download turns out to be an error page and not an image, the extension deletes it at once, so it never gets into the dataset.
+To read the folder, the extension needs **Allow access to file URLs**. Chrome turns this on for extensions loaded with **Load unpacked**, but leaves it **off** for extensions installed from the Chrome Web Store. To turn it on, open `chrome://extensions`, click **Details** on NanoImageDataset and switch on **Allow access to file URLs**. Then click **Refresh** on the analysis page, or open it again if it closed. Downloading images works without this. The page ignores other folders in your download folder. If a download turns out to be an error page and not an image, the extension deletes it at once, so it never gets into the dataset.
 
 `analyze_dataset.py` gives the same report from the command line. It needs only Python 3.
 
@@ -99,6 +99,10 @@ The prompt includes your class names, the image count for each class and your do
 - `analyze.html` and `analyze.js` find the download folder from the extension's downloads and read the class folders through `file://` URLs.
 - `train_prompt.js` builds the training prompt from the options and the report. `test_train_prompt.js` tests it with `node --test`.
 - `tests/e2e/` holds the end-to-end test. It starts Chromium with the extension loaded, right-clicks images on a local test page, and checks **Analyze Dataset** against the files on disk.
+
+## Privacy
+
+The extension sends nothing to the developer or to third parties. See the [privacy policy](PRIVACY.md).
 
 ## Run the tests
 

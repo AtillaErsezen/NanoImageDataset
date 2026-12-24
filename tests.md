@@ -55,7 +55,7 @@ git status --short
 ```
 
 - [ ] JS syntax OK
-- [ ] `manifest.json` is valid JSON
+- [ ] `manifest.json` is valid JSON, its `name` matches the popup header, and its `description` has at most 132 characters
 - [ ] `test_analyze_dataset` passes: counts only real images (by content), identical files once; reports duplicates, broken files and images shared between classes; shares and imbalance; skips hidden and empty folders
 - [ ] `test_train_prompt` passes: the default prompt (latest model, classification, 70/15/15, Kaggle) holds the classes, counts, folder and problems; every option combination builds without `undefined` or `NaN`; weight names per model, size and task; labels only for detection and segmentation; a split without val says the test score is not independent; the suggestions section only when the toggle is on, last, train-split-only, with the task's augmentation and the dataset's small and imbalanced classes named
 - [ ] `npm test` passes (`8 passed`), covering:
@@ -63,7 +63,7 @@ git status --short
   - **S3, S4:** right-click saves into one lowercased folder per search, with the browser's file names.
   - **S18:**
     - "No images yet" before any download;
-    - the "Allow access to file URLs" message when it is off;
+    - the "Allow access to file URLs" message when it is off, saying it is off for Chrome Web Store installs;
     - exact counts, shares and min/max/mean/imbalance once it is on, with the download folder shown;
     - after **Refresh**, your own image is counted, an identical copy counted once, a non-image listed, an image in two classes listed, a deleted file no longer counted and an unrelated folder ignored;
     - a new download appears as a new class.

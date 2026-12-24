@@ -1,8 +1,8 @@
 {
     "manifest_version": 3,
-    "name": "One-Click Image Downloader",
+    "name": "NanoImageDataset",
     "version": "1.0",
-    "description": "Toggle on to instantly download images on right-click without a popup.",
+    "description": "Right-click images in Google Images to save them into class folders named after your search, ready to train an image classifier.",
     "icons": {
         "16": "icons/icon16.png",
         "32": "icons/icon32.png",

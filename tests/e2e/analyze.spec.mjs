@@ -89,6 +89,7 @@ test('S18: without file access the report says how to turn it on', async () => {
     await env.setFileAccess(false);
     const page = await openReport();
     await expect(page.locator('#error')).toContainText('Allow access to file URLs');
+    await expect(page.locator('#error')).toContainText('Chrome Web Store');
     await expect(page.locator('#summary')).toBeHidden();
     await expect(page.locator('#folder')).toHaveText(`Download folder: ${env.downloadsDir}`);
     await page.close();

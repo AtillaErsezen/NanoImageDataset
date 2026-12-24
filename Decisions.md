@@ -1,6 +1,6 @@
 # Decisions
 
-Product and technical decisions for **NanoImageDataset** (formerly FastImgDataset; the extension is still named One-Click Image Downloader), the Chrome extension for building image-classification datasets from Google Images.
+Product and technical decisions for **NanoImageDataset** (formerly FastImgDataset; the extension was named One-Click Image Downloader until D-043), the Chrome extension for building image-classification datasets from Google Images.
 
 ## Product goal
 
@@ -393,7 +393,7 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
 
 - **Date:** 2026-12-15
 - **Status:** Accepted
-- **Decision:** The GitHub repository `FastImgDataset` is renamed to `NanoImageDataset`, and the README title and links use the new name. The extension's display name in `manifest.json` and the popup stays **One-Click Image Downloader**.
+- **Decision:** The GitHub repository `FastImgDataset` is renamed to `NanoImageDataset`, and the README title and links use the new name. The extension's display name in `manifest.json` and the popup stays **One-Click Image Downloader** (changed by D-043).
 - **Why:** The user asked for a name with "flash" or "lite" for speed, "nano" for size and "image dataset" for the task, and chose NanoImageDataset from the suggestions.
 - **Consequences:** GitHub redirects the old repository address and old clones' remotes, but a new repository named `FastImgDataset` would break the redirect. History entries in `archive.md` and `changelog.md` keep the old name.
 
@@ -430,6 +430,16 @@ Statuses: **Accepted** · **Superseded** · **Proposed** · **Rejected**
   - Amends D-001: the extension still has no build step or runtime dependencies. `package.json` and the git-ignored `node_modules/` are for testing only and aren't needed to install the extension.
   - Covers S2, S3, S4, S18, S28 (except your own clipboard) and S29. The rest of §2 and §3 stays manual for now.
   - Every fix to these flows should add a case here as well as in `tests.md`.
+
+---
+
+## D-043 — Extension name and description for the Chrome Web Store
+
+- **Date:** 2026-12-24
+- **Status:** Accepted
+- **Decision:** The extension's name in `manifest.json` and the popup is now **NanoImageDataset**, and the manifest description mentions Google Images and class folders. The analysis page and README say that **Allow access to file URLs** is off for Chrome Web Store installs and how to turn it on. The content script keeps `<all_urls>`. Amends D-040.
+- **Why:** The store takes the name and short description (at most 132 characters) from the manifest, and the name should match the repository. Unpacked extensions start with file access on, so the need to turn it on was easy to miss.
+- **Consequences:** The user chose to leave site access as it is, so installs show the broad site-access warning and the store review may take longer. Q-006 stays open.
 
 ---
 

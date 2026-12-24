@@ -1,7 +1,7 @@
 // Report on the dataset in the browser's download folder, with the same rules as analyze_dataset.py.
 // The download folder and the class folders come from this extension's own downloads; the files are then
-// read from disk through file:// URLs (unpacked extensions may read local files when "Allow access to
-// file URLs" is on). A file is one instance only if its content really is an image; identical files count once.
+// read from disk through file:// URLs (allowed when "Allow access to
+// file URLs" is on: on by default for unpacked extensions, off for Chrome Web Store installs). A file is one instance only if its content really is an image; identical files count once.
 const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.avif', '.tif', '.tiff', '.jfif', '.svg']);
 const LIST_MAX = 5; // file names shown per problem line
 
@@ -227,8 +227,9 @@ async function refresh() {
         }
     } catch (e) {
         $('summary').hidden = true;
-        show('error', "Can't read the download folder. Open chrome://extensions, click Details on this extension, " +
-            'turn on "Allow access to file URLs", then click Refresh.');
+        show('error', "Can't read the download folder. Chrome turns file access off for extensions installed from the " +
+            'Chrome Web Store. Open chrome://extensions, click Details on NanoImageDataset, turn on ' +
+            '"Allow access to file URLs", then click Refresh. If this tab closed, click Analyze Dataset again.');
     }
 }
 

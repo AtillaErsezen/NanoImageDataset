@@ -1,6 +1,6 @@
 # Archive
 
-The **complete history** of NanoImageDataset (formerly FastImgDataset; the extension is One-Click Image Downloader). This file is never trimmed: [changelog.md](changelog.md) keeps only the last 30 changes, and everything stays here. For the reasons behind changes, see [Decisions.md](Decisions.md).
+The **complete history** of NanoImageDataset (formerly FastImgDataset; the extension was One-Click Image Downloader until #30). This file is never trimmed: [changelog.md](changelog.md) keeps only the last 30 changes, and everything stays here. For the reasons behind changes, see [Decisions.md](Decisions.md).
 
 ## How to maintain
 
@@ -14,7 +14,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 | | |
 |---|---|
-| Name | NanoImageDataset (repo `NanoImageDataset`, `FastImgDataset` until #22); extension name One-Click Image Downloader |
+| Name | NanoImageDataset (repo `NanoImageDataset`, `FastImgDataset` until #22); extension name One-Click Image Downloader until #30 |
 | What | Chrome extension (Manifest V3) that downloads an image on right-click, sorted into a per-class folder named after the Google search query |
 | Stack | Vanilla JavaScript, no build step, no runtime dependencies; Python 3 standard library for the analysis script; dev only: Playwright end-to-end tests (`npm test`, from #25) |
 | Files | `manifest.json`, `background.js` (service worker), `content.js` (content script), `popup.html` / `popup.js` (settings), `analyze.html` / `analyze.js` (analysis page), `train_prompt.js` + `test_train_prompt.js` (training prompt), `analyze_dataset.py` + `test_analyze_dataset.py` (analysis script), `icons/` (extension icon), `assets/` (demo media) |
@@ -47,10 +47,19 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 | Improvement suggestions | 2026-12-16 | 1 |
 | End-to-end tests | 2026-12-19 | 1 |
 | New demo video | 2026-12-19 | 1 |
+| Chrome Web Store prep | 2026-12-24 | 1 |
 
 ---
 
 ## History
+
+### #30 · 2026-12-24 · `—` · Changed
+**Name, description and file-access help for the Chrome Web Store (D-043).**
+- `manifest.json`: name One-Click Image Downloader → NanoImageDataset; new description that mentions Google Images and class folders. Popup header and `package.json` description use the new name.
+- `analyze.js`, README: say that **Allow access to file URLs** is off for Chrome Web Store installs, and how to turn it on.
+- `tests/e2e/analyze.spec.mjs`, `tests.md`: check the new message, the name and the description length.
+- `PRIVACY.md`: privacy policy for the store listing, linked from the README.
+- Not changed: the content script still runs on `<all_urls>`.
 
 ### #29 · 2026-12-19 · `031b9a6` · Docs
 **`node_modules/` check before pushing.**

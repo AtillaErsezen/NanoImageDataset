@@ -15,15 +15,16 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-19 · Docs:** `tests.md` §1 gets a `node_modules/` check (installed and matching the lock file, never tracked, ignored). No code changed.
+**2026-12-24 · Chrome Web Store prep (D-043):** the extension is named NanoImageDataset, with a new description; the analysis page and README say that file access is off for store installs; `PRIVACY.md` added.
 
 | Test | Why |
 |---|---|
-| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; now includes the `node_modules/` check |
-| [§4 Docs check](tests.md#4-docs-check) | `tests.md` and logs changed |
+| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; `npm test` S18 checks the new file-access message |
+| [§4 Docs check](tests.md#4-docs-check) | README, `PRIVACY.md` and logs changed |
 
 Runs:
-- New check: `node_modules OK` on this repo; fails as it should in a scratch repo with a committed `node_modules/` file.
+- `npm test`: `8 passed` here and on the contents of the store ZIP. It times out at S18 if `__pycache__/` exists (left by `test_analyze_dataset`): Chrome reserves names that start with `_` in an extension's folder. Delete `__pycache__/` first, or run Python with `-B`.
+- §2 smoke test in Chrome: not run by hand.
 
-- [x] §1 node_modules check
+- [x] §1 Static checks
 - [x] §4 Docs check
