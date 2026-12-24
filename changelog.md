@@ -22,6 +22,9 @@ Entries: 30 / 30
 
 ---
 
+### 2026-12-24 · `—` · Chore
+`.gitignore` now ignores `*.zip`, the Chrome Web Store builds. `.gitignore`.
+
 ### 2026-12-24 · `8e60993` · Changed
 Logo: the image database is now large and in the middle, with the lightning bolt at its lower right corner. Icons, store icon, screenshots and demo video updated. Version 1.3. `assets/`, `icons/`, `manifest.json`, `tests.md` (D-046).
 
@@ -108,6 +111,3 @@ Added the MIT `LICENSE` and the `README.md` (features, install, usage, how it wo
 
 ### 2026-03-24 · `38eb0f6` · Added / Changed
 Files are now named with a zero-padded per-class counter (`name_001.jpg`) instead of a timestamp. Added the **Reset All Counters** button with a confirm prompt. Fallback folder renamed `Unsorted` → `unsorted`. `background.js`, `popup.html`, `popup.js` (D-012, D-013, D-011 superseded).
-
-### 2026-03-24 · `c57d2fe` · Added
-**Custom Filename** setting. Files named `<base>_<unix timestamp><ext>`; the extension is detected from the URL, defaulting to `.jpg`. `background.js`, `popup.html`, `popup.js` (D-010, D-011, D-014).

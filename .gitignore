@@ -9,3 +9,6 @@ brag-output/
 
 # Local Claude Code settings
 .claude/
+
+# Chrome Web Store builds
+*.zip
