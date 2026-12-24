@@ -58,7 +58,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #34 · 2026-12-24 · `—` · Chore
+### #34 · 2026-12-24 · `a114a93` · Chore
 **Ignore store ZIPs.** `.gitignore` covers `*.zip`, the builds uploaded to the Chrome Web Store.
 
 ### #33 · 2026-12-24 · `8e60993` · Changed
