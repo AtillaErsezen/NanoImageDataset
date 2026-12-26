@@ -82,6 +82,11 @@ The **Train a YOLO model** section is under the report on the analysis page. It 
 
 The prompt includes your class names, the image count for each class and your download folder. It tells the script to skip broken files and duplicates and to split each class separately. The page remembers your options.
 
+## Privacy
+
+The extension sends nothing to the developer or to third parties. See the [privacy policy](PRIVACY.md).
+
+# Development
 ## How it works
 
 - `content.js` runs only on Google search pages (`https://www.google.com/search` and Google's country domains) and listens for right-clicks on images there. On every other site, right-click works as usual. When the extension is on, it stops the normal context menu and finds the URL of the image you clicked.
@@ -91,12 +96,6 @@ The prompt includes your class names, the image count for each class and your do
 - `analyze.html` and `analyze.js` find the download folder from the extension's downloads and read the class folders through `file://` URLs.
 - `train_prompt.js` builds the training prompt from the options and the report. `test_train_prompt.js` tests it with `node --test`.
 - `tests/e2e/` holds the end-to-end test. It starts Chromium with the extension loaded, right-clicks images on a local test page, and checks **Analyze Dataset** against the files on disk.
-
-## Privacy
-
-The extension sends nothing to the developer or to third parties. See the [privacy policy](PRIVACY.md).
-
-# Development
 
 ## Run the tests
 
