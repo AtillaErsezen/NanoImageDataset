@@ -96,7 +96,7 @@ The prompt includes your class names, the image count for each class and your do
 
 The extension sends nothing to the developer or to third parties. See the [privacy policy](PRIVACY.md).
 
-#Development
+# Development
 
 ## Run the tests
 
