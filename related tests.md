@@ -15,13 +15,18 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-26 · Screenshots in the README:** the four images in `assets/store/` are in the Usage, Analyze your dataset and Train a YOLO model sections. Docs only.
+**2026-12-24 · Google search pages only (D-047):** the content script no longer runs on all sites; `file:///*` host permission for Analyze Dataset; version 1.4.
 
 | Test | Why |
 |---|---|
-| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push |
-| [§4 Docs check](tests.md#4-docs-check) | README and logs changed |
+| [§1 Static checks](tests.md#1-static-checks-10-s) | Every push; `npm test` covers S2, S3, S4, S18, S28, S29 and the new S30 |
+| §2 S30 | Saving on the real Google Images, normal right-click elsewhere |
+| [§4 Docs check](tests.md#4-docs-check) | README, `PRIVACY.md` and logs changed |
 
-- [x] §1 Static checks, without `npm test`
-- [ ] §1 `npm test`: not run, Chromium could not be downloaded in the environment used. No code changed.
+Runs:
+- `npm test`: `10 passed` on this repo and on the contents of the 1.4 store ZIP. Delete `__pycache__/` first, or run Python with `-B`: Chrome reserves names that start with `_` in an extension's folder, and S18 then times out.
+- S30 by hand: passed on the real Google Images, other sites and Analyze Dataset (checked by the user).
+
+- [x] §1 Static checks
+- [x] §2 S30 by hand on the real Google Images
 - [x] §4 Docs check

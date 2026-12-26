@@ -59,9 +59,6 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #37 · 2026-12-26 · `ef0bff0` · Docs
-**Screenshots in the README.** The four images in `assets/store/` are now in the Usage, Analyze your dataset and Train a YOLO model sections. The image files are unchanged.
-
 ### #36 · 2026-12-24 · `4ffc670` · Changed
 **Runs only on Google search pages, version 1.4 (D-047).**
 - `manifest.json`: content script matches `https://www.google.<tld>/search*` for Google's 187 domains instead of `<all_urls>`; `file:///*` added to `host_permissions` so Analyze Dataset can still read the class folders.
