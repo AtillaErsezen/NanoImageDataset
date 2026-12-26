@@ -11,9 +11,9 @@
 
 NanoImageDataset is a Chrome extension for building image classification datasets from Google Images. Turn it on and right-click an image. The image downloads at once into a folder you name, and Chrome shows no save dialog.
 
-## Why
+## Why this exists 
 
-Saving images by hand means right-click, "Save image as", pick a folder, rename, for every image. That gets slow when you need hundreds of labeled examples. With this extension, one right-click on Google Images puts the image in its class folder, and the folders are ready for a classifier.
+Saving images by hand means right-click, "Save image as", pick a folder, rename, for every image. That gets slow when you need hundreds of labeled examples. Scrapers get blocked by bot protection, agents refuse to help as it would be against Google's policy. With this extension, one right-click on Google Images puts the image in its class folder, and the folders are ready for a classifier.
 
 ## Features
 
