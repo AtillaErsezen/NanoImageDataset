@@ -9,7 +9,7 @@
   <br><sub>▶ Click to watch the 20s demo</sub>
 </p>
 
-NanoImageDataset is a Chrome extension for building image classification datasets from Google Images. Turn it on and right-click an image. The image downloads at once into a folder named after your search, and Chrome shows no save dialog.
+NanoImageDataset is a Chrome extension for building image classification datasets from Google Images. Turn it on and right-click an image. The image downloads at once into a folder you name, and Chrome shows no save dialog.
 
 ## Why
 
@@ -18,37 +18,29 @@ Saving images by hand means right-click, "Save image as", pick a folder, rename,
 ## Features
 
 - One right-click saves an image. You get no context menu and no save dialog.
-- The class folder is named after your Google search: lowercase, with underscores for spaces and for characters that file names can't hold. The extension reads the search from the address bar, or from the search box if the address has none, so the name matches the results on screen.
-- Each image keeps the name and file type the browser gives it. If the name is taken, the browser adds ` (1)`, ` (2)` and so on, so nothing gets overwritten.
-- If you right-click an image you already saved, nothing downloads. A notice at the bottom of the page tells you where the image is (this class or another one) and has a **Save anyway** button.
+- Duplicate image warning.
 - Thumbnails that haven't loaded yet are skipped and the normal menu shows, so empty images stay out of the dataset.
-- In the popup you can set your own class folder, file name or both. The popup shows where the next image will go.
 - The analysis page gives you a prompt for a coding agent. The agent writes a Python script that downloads a YOLO model and trains it on your dataset. You choose the model, the task, the split and where the script runs.
-- The extension is off after you install it. Turn it on when you need it. The badge shows ON or OFF, and Chrome keeps your choice after a restart or reload.
 
 ## Installation
 
-1. Clone or download this repository.
-2. In Chrome, open `chrome://extensions`.
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select this project folder.
-5. Refresh the tabs that were open before. Chrome adds the extension only to pages that load after it. Do this again each time you reload the extension.
+Go to Chrome Web Store, search 'NanoImageDataset' and download it.
 
 ## Usage
 
-1. Click the extension icon. Turn on **Download on right-click** (it is off at the start). If right-click does not download, refresh the page. The popup also tells you this.
-2. If you want, set a **Class folder** or a **File name**. Leave the folder empty to use your search as the name. Leave the file name empty to keep the name of each image. Each change saves itself and the popup shows "saved". There is no Save button. Close the popup when you are done.
-3. Go to [Google Images](https://images.google.com) and search for a class, for example `golden retriever`. Right-click a result to download it.
+1. Click the extension icon. Turn on **Download on right-click** If right-click does not download, refresh the page.
+2. If you want, set a **Class folder** or a **File name**. Leave the folder empty to use your search query as the name. Leave the file name empty to keep the name of each image. Each change saves itself and the popup shows "saved". Close the popup when you are done.
+3. Go to [Google Images](https://images.google.com) and search for a class, for example `golden retriever`. Right-click an image to download it.
 4. If you right-click an image that you saved before, a notice tells you and the image does not download again. Click **Save anyway** to get a second copy. Chrome keeps a file in its list after you delete it by hand, so the notice can show for that file too. **Save anyway** saves it.
 5. Click **Analyze Dataset** to see the image count for each class (see below).
 
-Images go to `<folder>/<file name>` inside Chrome's download location (`chrome://settings/downloads`). The extension can only choose a subfolder there, not any path. To use a different download folder, change it in the browser settings. In the same place, turn off **Ask where to save each file**. If you do not, Chrome asks on every download.
+Images go to `<folder>/<file name>` inside Chrome's download location (`chrome://settings/downloads`). The extension can only choose a subfolder there, not any path. To use a different download folder, change it in the browser settings. In the same place, turn off **Ask where to save each file**. If you do not, Chrome asks on every download, you have to do it to ensure the extension works as intended.
 
 ## Analyze your dataset
 
 Click **Analyze Dataset** in the popup. A new tab opens and counts your dataset. It finds your download folder from the images this extension saved, then reads the class folders from disk, including images you added yourself.
 
-For each class you get the image count and its share, with a bar, plus the min, max, mean and imbalance ratio. A file counts as an image only if its content is an image, and identical files count once. The page also lists duplicates, broken downloads (files with an image name that are not images) and images that are in more than one class. Click **Refresh** after you download more. The counting happens in your browser and nothing is uploaded.
+For each class you get the image count and its share, plus the min, max, mean and imbalance ratio. A file counts as an image only if its content is an image, and identical files count once. The page also lists duplicates, broken downloads (files with an image name that are not images) and images that are in more than one class. Click **Refresh** after you download more. The counting happens in your browser and nothing is uploaded.
 
 To read the folder, the extension needs **Allow access to file URLs**. Chrome turns this on for extensions loaded with **Load unpacked**, but leaves it **off** for extensions installed from the Chrome Web Store. To turn it on, open `chrome://extensions`, click **Details** on NanoImageDataset and switch on **Allow access to file URLs**. Then click **Refresh** on the analysis page, or open it again if it closed. Downloading images works without this. The page ignores other folders in your download folder. If a download turns out to be an error page and not an image, the extension deletes it at once, so it never gets into the dataset.
 
