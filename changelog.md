@@ -22,7 +22,7 @@ Entries: 30 / 30
 
 ---
 
-### 2026-12-26 · `—` · Docs
+### 2026-12-26 · `ef0bff0` · Docs
 README: screenshots of the popup, a saved image, the analysis page and the training prompt, each in its own section. README.
 
 ### 2026-12-24 · `4ffc670` · Changed

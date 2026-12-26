@@ -59,7 +59,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #37 · 2026-12-26 · `—` · Docs
+### #37 · 2026-12-26 · `ef0bff0` · Docs
 **Screenshots in the README.** The four images in `assets/store/` are now in the Usage, Analyze your dataset and Train a YOLO model sections. The image files are unchanged.
 
 ### #36 · 2026-12-24 · `4ffc670` · Changed
