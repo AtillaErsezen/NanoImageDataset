@@ -30,7 +30,17 @@ Go to Chrome Web Store, search 'NanoImageDataset' and download it.
 
 1. Click the extension icon. Turn on **Download on right-click** If right-click does not download, refresh the page.
 2. If you want, set a **Class folder** or a **File name**. Leave the folder empty to use your search query as the name. Leave the file name empty to keep the name of each image. Each change saves itself and the popup shows "saved". Close the popup when you are done.
+
+   <p align="center">
+     <img src="assets/store/2-popup.png" alt="The popup, with the Download on right-click switch, the Class folder and File name fields, and the Analyze Dataset button" width="720">
+   </p>
+
 3. Go to [Google Images](https://images.google.com) and search for a class, for example `golden retriever`. Right-click an image to download it.
+
+   <p align="center">
+     <img src="assets/store/1-save.png" alt="A right-clicked golden retriever image saved in the golden_retriever class folder" width="720">
+   </p>
+
 4. If you right-click an image that you saved before, a notice tells you and the image does not download again. Click **Save anyway** to get a second copy. Chrome keeps a file in its list after you delete it by hand, so the notice can show for that file too. **Save anyway** saves it.
 5. Click **Analyze Dataset** to see the image count for each class (see below).
 
@@ -41,6 +51,10 @@ Images go to `<folder>/<file name>` inside Chrome's download location (`chrome:/
 Click **Analyze Dataset** in the popup. A new tab opens and counts your dataset. It finds your download folder from the images this extension saved, then reads the class folders from disk, including images you added yourself.
 
 For each class you get the image count and its share, plus the min, max, mean and imbalance ratio. A file counts as an image only if its content is an image, and identical files count once. The page also lists duplicates, broken downloads (files with an image name that are not images) and images that are in more than one class. Click **Refresh** after you download more. The counting happens in your browser and nothing is uploaded.
+
+<p align="center">
+  <img src="assets/store/3-analyze.png" alt="The analysis page, with the image count, share and distribution of three classes" width="720">
+</p>
 
 To read the folder, the extension needs **Allow access to file URLs**. Chrome turns this on for extensions loaded with **Load unpacked**, but leaves it **off** for extensions installed from the Chrome Web Store. To turn it on, open `chrome://extensions`, click **Details** on NanoImageDataset and switch on **Allow access to file URLs**. Then click **Refresh** on the analysis page, or open it again if it closed. Downloading images works without this. The page ignores other folders in your download folder. If a download turns out to be an error page and not an image, the extension deletes it at once, so it never gets into the dataset.
 
@@ -69,6 +83,10 @@ Give it the folder that holds your class folders. Each subfolder with at least o
 ## Train a YOLO model
 
 The **Train a YOLO model** section is under the report on the analysis page. It shows when the dataset has at least one class.
+
+<p align="center">
+  <img src="assets/store/4-training-prompt.png" alt="The Train a YOLO model section, with the options and the generated prompt" width="720">
+</p>
 
 1. Select the options:
    - **Model**: **Latest** (the default) tells the agent to use the newest Ultralytics YOLO with pretrained weights, which was YOLO26 in December 2026. You can also select YOLO26, YOLO11 or YOLOv8.

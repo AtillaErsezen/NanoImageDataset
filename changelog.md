@@ -22,6 +22,9 @@ Entries: 30 / 30
 
 ---
 
+### 2026-12-26 · `—` · Docs
+README: screenshots of the popup, a saved image, the analysis page and the training prompt, each in its own section. README.
+
 ### 2026-12-24 · `4ffc670` · Changed
 The extension runs only on Google search pages, not on all sites; `file:///*` is declared so Analyze Dataset still works. Version 1.4. `manifest.json`, `content.js`, `tests/e2e/`, README, `PRIVACY.md`, `tests.md` (D-047).
 
@@ -108,6 +111,3 @@ Added `Decisions.md`, `changelog.md`, `archive.md` and `tests.md` (D-017).
 
 ### 2026-10-27 · `8120918` · Docs
 Added the demo video (`assets/demo.mp4`) and poster image (`assets/demo.jpg`), linked from the top of the README (D-016).
-
-### 2026-09-20 · `db11e3b` · Docs
-README: downloads are saved relative to Chrome's download folder; turn off "Ask where to save each file" (D-003).
