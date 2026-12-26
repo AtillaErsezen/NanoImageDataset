@@ -18,7 +18,7 @@ Saving images by hand means right-click, "Save image as", pick a folder, rename,
 ## Features
 
 - One right-click saves an image. You get no context menu and no save dialog.
-- Duplicate image warning.
+- Duplicate download warning.
 - Thumbnails that haven't loaded yet are skipped and the normal menu shows, so empty images stay out of the dataset.
 - The analysis page gives you a prompt for a coding agent. The agent writes a Python script that downloads a YOLO model and trains it on your dataset. You choose the model, the task, the split and where the script runs.
 
