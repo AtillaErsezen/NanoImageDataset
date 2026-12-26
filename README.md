@@ -96,6 +96,8 @@ The prompt includes your class names, the image count for each class and your do
 
 The extension sends nothing to the developer or to third parties. See the [privacy policy](PRIVACY.md).
 
+#Development
+
 ## Run the tests
 
 You don't need any of this to use the extension. To run the end-to-end test, install the test tools once, then run it:
