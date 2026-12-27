@@ -23,7 +23,7 @@ Entries: 30 / 30
 ---
 
 ### 2026-12-27 · `44b5940` · Docs
-README: the 128×128 store logo (`assets/store-icon128.png`) centered above the title. `README.md`.
+README: the 128×128 store logo (`assets/store-icon128.png`) above the title; logo, title and badges are centered. `README.md`.
 
 ### 2026-12-27 · `aa2bfe1` · Docs
 README screenshots: the popup under Usage, and the analysis page with the training prompt under Analyze your dataset. `assets/main-page.png`, `assets/analyze-and-prompt.png`, `README.md`.

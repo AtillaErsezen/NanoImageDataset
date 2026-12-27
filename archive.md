@@ -60,7 +60,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 ## History
 
 ### #38 · 2026-12-27 · `44b5940` · Docs
-**README logo.** The 128×128 Web Store logo (`assets/store-icon128.png`) is shown centered above the title. The MIT license badge was already there.
+**README logo.** The 128×128 Web Store logo (`assets/store-icon128.png`) is shown above the title, and the logo, title and badges are centered. The MIT license badge was already there.
 
 ### #37 · 2026-12-27 · `aa2bfe1` · Docs
 **README screenshots.** Real screenshots of the popup (`assets/main-page.png`, under Usage) and of the analysis page with the training prompt (`assets/analyze-and-prompt.png`, under Analyze your dataset). An earlier version with the Web Store images (`ef0bff0`, 2026-12-26) had been reverted (`3fdcc05`).
