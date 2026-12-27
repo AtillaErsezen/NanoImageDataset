@@ -1,4 +1,6 @@
-<img src="assets/store-icon128.png" alt="NanoImageDataset logo" width="128" height="128">
+<p align="center">
+  <img src="assets/store-icon128.png" alt="NanoImageDataset logo" width="128" height="128">
+</p>
 
 # NanoImageDataset
 
