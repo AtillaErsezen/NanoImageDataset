@@ -22,7 +22,7 @@ Entries: 30 / 30
 
 ---
 
-### 2026-12-27 · `—` · Docs
+### 2026-12-27 · `aa2bfe1` · Docs
 README screenshots: the popup under Usage, and the analysis page with the training prompt under Analyze your dataset. `assets/main-page.png`, `assets/analyze-and-prompt.png`, `README.md`.
 
 ### 2026-12-24 · `4ffc670` · Changed
