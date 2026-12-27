@@ -15,12 +15,12 @@ The tests from [tests.md](tests.md) that cover **the change being worked on now*
 
 ## Current change
 
-**2026-12-27 · README screenshots:** two images in `assets/`, shown under Usage and Analyze your dataset. No extension code changed.
+**2026-12-27 · README logo:** the 128×128 store logo above the title. No extension code changed.
 
 | Test | Why |
 |---|---|
 | [§1 Static checks](tests.md#1-static-checks-10-s) | Every push |
-| [§4 Docs check](tests.md#4-docs-check) | README, `assets/` and logs changed |
+| [§4 Docs check](tests.md#4-docs-check) | README and logs changed |
 
 - [x] §1 Static checks (`npm test`: `10 passed`)
 - [x] §4 Docs check

@@ -22,6 +22,9 @@ Entries: 30 / 30
 
 ---
 
+### 2026-12-27 · `—` · Docs
+README: the 128×128 store logo (`assets/store-icon128.png`) above the title. `README.md`.
+
 ### 2026-12-27 · `aa2bfe1` · Docs
 README screenshots: the popup under Usage, and the analysis page with the training prompt under Analyze your dataset. `assets/main-page.png`, `assets/analyze-and-prompt.png`, `README.md`.
 
@@ -108,6 +111,3 @@ Added `related-tests.md`: the tests from `tests.md` that cover the current chang
 
 ### 2026-12-08 · `730b8d0` · Docs
 Added `Decisions.md`, `changelog.md`, `archive.md` and `tests.md` (D-017).
-
-### 2026-10-27 · `8120918` · Docs
-Added the demo video (`assets/demo.mp4`) and poster image (`assets/demo.jpg`), linked from the top of the README (D-016).

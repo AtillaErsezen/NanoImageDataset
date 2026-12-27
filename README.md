@@ -1,3 +1,5 @@
+<img src="assets/store-icon128.png" alt="NanoImageDataset logo" width="128" height="128">
+
 # NanoImageDataset
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white)
