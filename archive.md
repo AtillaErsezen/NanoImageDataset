@@ -59,6 +59,9 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
+### #37 · 2026-12-27 · `—` · Docs
+**README screenshots.** Real screenshots of the popup (`assets/main-page.png`, under Usage) and of the analysis page with the training prompt (`assets/analyze-and-prompt.png`, under Analyze your dataset). An earlier version with the Web Store images (`ef0bff0`, 2026-12-26) had been reverted (`3fdcc05`).
+
 ### #36 · 2026-12-24 · `4ffc670` · Changed
 **Runs only on Google search pages, version 1.4 (D-047).**
 - `manifest.json`: content script matches `https://www.google.<tld>/search*` for Google's 187 domains instead of `<all_urls>`; `file:///*` added to `host_permissions` so Analyze Dataset can still read the class folders.
