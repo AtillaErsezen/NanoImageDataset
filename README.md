@@ -9,7 +9,7 @@
   <br><sub>▶ Click to watch the 20s demo</sub>
 </p>
 
-NanoImageDataset is a Chrome extension for building image classification datasets from Google Images. Turn it on and right-click an image. The image downloads at once into a folder you name, and Chrome shows no save dialog.
+NanoImageDataset is a Chrome extension for building image datasets from Google Images. Turn it on and right-click an image. The image downloads at once into a folder you name, and Chrome shows no save dialog.
 
 ## Why this exists 
 
