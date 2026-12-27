@@ -59,7 +59,7 @@ The **complete history** of NanoImageDataset (formerly FastImgDataset; the exten
 
 ## History
 
-### #38 · 2026-12-27 · `—` · Docs
+### #38 · 2026-12-27 · `44b5940` · Docs
 **README logo.** The 128×128 Web Store logo (`assets/store-icon128.png`) is shown above the title. The MIT license badge was already there.
 
 ### #37 · 2026-12-27 · `aa2bfe1` · Docs

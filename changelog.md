@@ -22,7 +22,7 @@ Entries: 30 / 30
 
 ---
 
-### 2026-12-27 · `—` · Docs
+### 2026-12-27 · `44b5940` · Docs
 README: the 128×128 store logo (`assets/store-icon128.png`) above the title. `README.md`.
 
 ### 2026-12-27 · `aa2bfe1` · Docs
